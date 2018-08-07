@@ -6,7 +6,7 @@
 
 | key         | necessary  | type     | description   | value |
 | --- | ---  | --- | --- | --- |
-| symbol | true  | string | Pairs | biex2eth, bnb2eth, jop2eth.... |
+| symbol | true  | string | Pairs | btc2usd, bnb2eth, jop2eth.... |
 
 
 ## Request Ticker
@@ -16,7 +16,7 @@
 ```
 //request
 {
-  "channel": "ticker.biex2eth"
+  "channel": "ticker.btc2usd"
 }
 ```
 
@@ -27,14 +27,14 @@ Response recent Ticker
 ```
 //request
 {
-  "channel": "ticker.biex2eth"
+  "channel": "ticker.btc2usd"
 }
 ```
 
 ```
 //response
 {
-    "channel":" ticker.biex2eth",
+    "channel":" ticker.btc2usd",
     "data":{
         "ask":2478.5,
         "bid":2478.3,
@@ -52,7 +52,7 @@ After subscribe,you will receive updates upon any change.
 
 ```
 {
-    "channel":" ticker.biex2eth",
+    "channel":" ticker.btc2usd",
     "data":{
         "ask":2478.5,
         "bid":2478.3,
@@ -73,26 +73,26 @@ depth.$symbol
 
 ```
 {
-  "channel": "depth.biex2eth"
+  "channel": "depth.btc2usd"
 }
 ```
 | key | necessary| type | description | value |
 | --- | --- | --- | --- | --- |
-| symbol | true  | string | Pairs | biex2eth, bnb2eth, jop2eth.... |
+| symbol | true  | string | Pairs | btc2usd, bnb2eth, jop2eth.... |
 
 **example**
 
 ```
 //request
 {
-  "channel": "depth.biex2eth"
+  "channel": "depth.btc2usd"
 }
 ```
 
 ```
 //response
 {
-    "channel":" depth.biex2eth",
+    "channel":" depth.btc2usd",
     "data":{
         "asks":[
             ["1.88","2.025"],
@@ -112,7 +112,7 @@ After subscribe,you will receive updates upon any change.
 
 ```
 {
-    "channel":" depth.biex2eth",
+    "channel":" depth.btc2usd",
     "data":{
         "asks":[
             ["1.88","2.025"],
@@ -152,14 +152,14 @@ After subscribe,you will receive updates upon any change.
 ```
 //request
 {
-  "channel": "trade.biex2eth"
+  "channel": "trade.btc2usd"
 }
 ```
 
 ```
 //response
 {
-    "channel":" trades.biex2eth ",
+    "channel":" trades.btc2usd",
     "data":[
         {"amount":"10.0000","direction":"buy","price":"0.15","timestamp":"1526342400000"},
         {"amount":"10.0000","direction":"buy","price":"0.15","timestamp":"1526342400000"}
@@ -171,7 +171,7 @@ After subscribe,you will receive updates upon any change.
 
 ```
 {
-    "channel":" trades.biex2eth ",
+    "channel":" trades.btc2usd ",
     "data":[
         {"amount":"10.0000","direction":"buy","price":"0.15","timestamp":"1526342400000"},
         {"amount":"10.0000","direction":"buy","price":"0.15","timestamp":"1526342400000"}
@@ -186,7 +186,7 @@ After subscribe,you will receive updates upon any change.
 
 | key         | necessary  | type     | description   | value |
 | --- | ---  | --- | --- | --- |
-| symbol | true  | string | Pairs | biex2eth, bnb2eth, jop2eth... |
+| symbol | true  | string | Pairs | btc2usd, bnb2eth, jop2eth... |
 | type | true | string | KLine period | 1m, 5m, 15m, 30m, day, hour |
 
 #### example
@@ -194,14 +194,14 @@ After subscribe,you will receive updates upon any change.
 ```
 //request
 {
-  "channel": "kline.1m.biex2eth"
+  "channel": "kline.1m.btc2usd"
 }
 ```
 
 ```
 //response
 {
-    "channel":"kline.1m.biex2eth",
+    "channel":"kline.1m.btc2usd",
     "data":[
       {"amount":"995.37","close":"995.37","open":"995.37","high":"995.37","low":"995.37", "volume":"995.37","timestamp":"1490337840000"},
       {"amount":"995.37","close":"995.37","open":"995.37","high":"995.37","low":"995.37","volume":"995.37","timestamp":"1490337840000"},
@@ -214,7 +214,7 @@ After subscribe,you will receive updates upon any change.
 
 ```
 {
-    "channel":"kline.1m.biex2eth",
+    "channel":"kline.1m.btc2usd",
     "data":[
       {"amount":"995.37","close":"995.37","open":"995.37","high":"995.37","low":"995.37", "volume":"995.37","timestamp":"1490337840000"},
       {"amount":"995.37","close":"995.37","open":"995.37","high":"995.37","low":"995.37","volume":"995.37","timestamp":"1490337840000"},

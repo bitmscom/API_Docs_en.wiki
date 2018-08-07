@@ -1,4 +1,4 @@
-1. The root url is: https://www.biex.com
+1. The root url is: https://www.bitms.com
 2. Request parameter: Construct the request parameters according to each API interface.
 3. Submit request: Use POST or GET method to send request to server.
 4. HTTPS is required.

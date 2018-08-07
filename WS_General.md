@@ -2,7 +2,7 @@
 
 ### SSL Websocket Connection
 
-> biex: wss://api.biex.com/ws/v1
+> biex: wss://api.app.com/ws/v1
 
 ### Channel
 
@@ -15,7 +15,7 @@ Requesting and subscribing to the data need to use the `channel`
 | Trades  | trades.$symbol  |                                          |
 | KLine         | kline.$type.$symbol | $type ：{ 1m, 5m, 15m, 30m, day, hour } |
 
-`$symbol` ： { biex2eth, bnb2eth, jop2eth ... }
+`$symbol` ： { btc2usd, bnb2eth, jop2eth ... }
 
 ### Subscribe
 
@@ -30,14 +30,14 @@ To receive data you have to send a "channel" message first.
 ```
 //request
 {
-  "channel": "ticker.biex2eth"
+  "channel": "ticker.btc2usd"
 }
 ```
 
 ```
 //response
 {
-    "channel":" ticker.biex2eth",
+    "channel":" ticker.btc2usd",
     "data":{
         "ask":2478.5,
         "bid":2478.3,
@@ -56,7 +56,7 @@ After subscribe,you will receive updates upon any change.
 ```
 //example
 {
-    "channel":" ticker.biex2eth",
+    "channel":" ticker.btc2usd",
     "data":{
         "ask":2478.5,
         "bid":2478.3,

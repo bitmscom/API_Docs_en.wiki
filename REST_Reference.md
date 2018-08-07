@@ -7,7 +7,7 @@ Request : none
 Response: 
 ```
 {
-  "biex2eth" : {
+  "btc2usd" : {
      "ask":"33.16",			//Sell price
      "bid":"33.15",			//Buy price
      "change":"0.001"		        //Rise and fall
@@ -51,7 +51,7 @@ Request:
 	/* GET /api/v1/allTicker */
 Response:
 	{
-           "biex2eth" : {
+           "btc2usd" : {
                 "ask":"33.16",			//Sell price
                 "bid":"33.15",			//Buy price
                 "change":"0.001"		        //Rise and fall
@@ -84,7 +84,7 @@ Request:
 
 | Param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
-| symbol    | true  | string | Pairs  |   | biex2eth, bnb2eth, jop2eth...|
+| symbol    | true  | string | Pairs  |   | btc2usd, bnb2eth, jop2eth...|
 
 Response: 
 
@@ -117,7 +117,7 @@ Example:
 
 ```
 Request:
-	/* GET /api/v1/ticker?symbol=biex2eth */
+	/* GET /api/v1/ticker?symbol=btc2usd*/
 Response:
 	{
 	     "ask":"33.16",
@@ -146,7 +146,7 @@ Request:
 
 | Param   | required  | data type      | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| symbol     | true  | string | trading asset    |       | biex2eth, bnb2eth, jop2eth... |
+| symbol     | true  | string | trading asset    |       | btc2usd, bnb2eth, jop2eth... |
 
 
 Response :
@@ -161,7 +161,7 @@ Response :
 Example:
 
 ```
-/* GET /api/v1/depth?symbol=biex2eth */
+/* GET /api/v1/depth?symbol=btc2usd*/
 {
      "asks": [
 	 [792, 5],
@@ -179,7 +179,7 @@ Example:
 
 Erroneous Example:
 ```
-/* GET /api/v1/depth?symbol=biex2eth&type=not-exist */
+/* GET /api/v1/depth?symbol=btc2usd&type=not-exist */
 {
      "asks": [
      ],
@@ -194,7 +194,7 @@ Request:
 
 | Param   | required  | data type      | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| symbol     | true  | string | trading asset    |       | biex2eth, bnb2eth, jop2eth... |
+| symbol     | true  | string | trading asset    |       | btc2usd, bnb2eth, jop2eth... |
 
 Response: 
 
@@ -219,7 +219,7 @@ timestamp: time stamp
 Example:
 
 ```
-/* GET /api/v1/trades?symbol=biex2eth */
+/* GET /api/v1/trades?symbol=btc2usd */
 [
    {
        "price": "1420713686",
@@ -243,7 +243,7 @@ Request:
 
 | Param | required  | data type      | description  | default   | value range  |
 | ------------ | ----- | ------ | ----- | ----- | ------- |
-| symbol       | true  | string | trading asset  |  | biex2eth, bnb2eth, jop2eth...   |
+| symbol       | true  | string | trading asset  |  | btc2usd, bnb2eth, jop2eth...   |
 | type       | true  | string |    |    | 1m, 5m, 15m, 30m, day, hour |
 
 Response: 
@@ -273,7 +273,7 @@ timestamp : time stamp
 Example: 
 
 ```
-/* GET /api/v1/kline?type=1m&symbol=biex2eth */
+/* GET /api/v1/kline?type=1m&symbol=btc2usd */
 [
     {
       "amount":"609.0000",		
@@ -290,7 +290,7 @@ Example:
 
 Erroneous Example:
 ```
-/* GET /api/v1/kline?type=not-exist&symbol=biex2eth */
+/* GET /api/v1/kline?type=not-exist&symbol=btc2usd */
 {
 }
 

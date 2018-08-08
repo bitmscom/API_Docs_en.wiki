@@ -7,7 +7,8 @@ Bitms： www.bitms.com
 # REST API
 
 * [Request](REST_Request)
-* [Reference](REST_Reference)
+* [Quotation Reference](REST_Reference)
+* [Trade Reference](Trade Reference)
 
 # Websocket API
 

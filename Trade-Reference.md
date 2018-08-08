@@ -183,7 +183,7 @@ Request:
 
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
-| withdrawId    | true  | string | Withdrawal ID  |   | biex2eth, btc2usd, jop2eth...|
+| withdrawId    | true  | string | Withdrawal ID  |   |   |
 
 Response:
 ```
@@ -202,8 +202,8 @@ Request:
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
 | currency    | true  | string | Currency  |   | biex, btc, eth...|
-| page    | false  | Integer | Current page number  | 1  | 1...|
-| rows    | false  | Integer | Number of pages per page  | 10  | 10...|
+| page    | false  | Integer | Current page number  | 1  | |
+| rows    | false  | Integer | Number of pages per page  | 10  | |
 
 Response:
 ```
@@ -218,7 +218,8 @@ Response:
 				"fee": 0,
 				"state": "cancel",
 				"txHash":"b7651c91ebfdaaf985c3b72e8f488e352822c4c62ffff6274311dc7a3b523b40"
-			}, ...
+			}, 
+			...
 		],
 		"page": {
 			"endIndex": 10,
@@ -289,7 +290,8 @@ Response:
 				"fee": 0,
 				"state": "cancel",
 				"txHash":"b7651c91ebfdaaf985c3b72e8f488e352822c4c62ffff6274311dc7a3b523b40"
-			}, ...
+			}, 
+			...
 		],
 		"page": {
 			"endIndex": 10,
@@ -408,7 +410,8 @@ Response:
 			"orderId":"",
 			"result": "failed",
 			"errorMsg": "This order status can not cancel"
-		} ...
+		}, 
+		...
 	]
 }
 ```

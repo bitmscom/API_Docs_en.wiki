@@ -94,9 +94,11 @@ data description
 ### Fund Request
 #### GET /fund/pureSpotAsset
 Request: 
+
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
 | currency    | false  | string | currency  |   | biex, btc, eth...|
+
 Response:
 ```
 {
@@ -120,9 +122,11 @@ data description
 ```
 #### GET /fund/leveragedSpotAsset 
 Request: 
+
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
 | symbol    | false  | string | symbol  |   | biex2eth, btc2usd, jop2eth...|
+
 Response:
 ```
 {
@@ -155,12 +159,14 @@ data description
 ```
 #### GET /fund/withdraw
 Request: 
+
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
 | address    | true  | string | Withdrawal address  |   |   |
 | currency    | true  | string | Currency  |   |   |
 | amount    | true  | string | Withdrawal amount  |   |   |
 | trade_pwd    | true  | string | Fund Password  |   |   |
+
 Response:
 ```
 {
@@ -174,9 +180,11 @@ data description
 ```
 #### GET /fund/withdraw_cancel
 Request: 
+
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
 | withdrawId    | true  | string | Withdrawal ID  |   | biex2eth, btc2usd, jop2eth...|
+
 Response:
 ```
 {
@@ -190,11 +198,13 @@ data description
 ```
 #### GET /fund/withdraw_records 
 Request: 
+
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
 | currency    | true  | string | Currency  |   | biex, btc, eth...|
 | page    | false  | Integer | Current page number  | 1  | 1...|
 | rows    | false  | Integer | Number of pages per page  | 10  | 10...|
+
 Response:
 ```
 {
@@ -244,6 +254,7 @@ data description
     txHash : Transaction hash
 ```
 withdraw status:
+
 | value  | description  |
 | ------------ |  ----------- |
 | noApprove    			| 	No review required  	|
@@ -258,11 +269,13 @@ withdraw status:
 
 #### GET /fund/deposit_records 
 Request: 
+
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
 | currency    | true  | string | currency  |   | biex, btc, eth...|
 | page    | false  | Integer | Current page number  | 1  | 1 |
 | rows    | false  | Integer | Number of pages per page  | 10  | 10 |
+
 Response:
 ```
 {
@@ -303,6 +316,7 @@ data description
 ### Trade Request
 #### GET /order/order
 Request: 
+
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
 | symbol    | true  | string | symbol  |   | biex2eth, btc2usd...|
@@ -310,6 +324,7 @@ Request:
 | direct    | true  | string | buy, sell  |   |  |
 | amount    | true  | string | Number of orders  |   |  |
 | price    | true  | string | Entrusted price (required when type is limit)  |   |  |
+
 Response:
 ```
 {
@@ -323,6 +338,7 @@ data description
 ```
 #### GET /order/order_batch 
 Request: 
+
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
 | symbol    | true  | string | Transaction pair combination, using ',' split  |   | biex2eth, btc2usd...|
@@ -330,6 +346,7 @@ Request:
 | direct    | true  | string | buy, sell |   |  |
 | amount    | true  | string | Number of orders  |   |  |
 | price    | true  | string | Entrusted price (required when type is limit)  |   |  |
+
 Response:
 ```
 {
@@ -355,9 +372,11 @@ data description
 ```
 #### GET /order/order_cancel
 Request: 
+
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
 | orderId    | true  | Long | Order ID  |   |  |
+
 Response:
 ```
 {
@@ -371,9 +390,11 @@ data description
 ```
 #### GET /order/order_cancel_batch
 Request: 
+
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
 | orderId    | true  | List | Order ID set, no more than 50 order ids in a single order  |   |  |
+
 Response:
 ```
 {
@@ -399,9 +420,11 @@ data description
 ```
 #### GET /order/order_info
 Request: 
+
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
 | orderId    | true  | Long | Order ID |   |  |
+
 Response:
 ```
 {
@@ -443,9 +466,11 @@ data description
 ```
 #### GET /order/deal_info
 Request: 
+
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
 | orderId    | true  | Long | Order ID |   |  |
+
 Response:
 ```
 {
@@ -482,6 +507,7 @@ data description
 ```
 #### GET /order/order_current
 Request: 
+
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
 | symbol    | true  | string | symbol  |   | biex2eth, btc2usd, cat2eth...|
@@ -489,6 +515,7 @@ Request:
 | rows    | false  | Integer | Number of pages per page  | 10  |   |
 | startData  | false  | Long | Query start date (timestamp format)  |   |   |
 | endData    | false  | Long | Query end date (timestamp format)  |   |   |
+
 Response:
 ```
 {
@@ -541,6 +568,7 @@ data description
 ```
 #### GET /order/order_history
 Request: 
+
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
 | symbol    | true  | string | symbol  |   | biex2eth, btc2usd, cat2eth...|
@@ -551,6 +579,7 @@ Request:
 | states    | false  | string | Order status combination, Use ',' to split. (pre-submitted, submitted, partial-filled, filled, canceled)  |   |   |
 | startData  | false  | Long | Query start date (timestamp format)  |   |   |
 | endData    | false  | Long | Query end date (timestamp format)  |   |   |
+
 Response:
 ```
 {

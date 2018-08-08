@@ -56,6 +56,7 @@
 		String encrypt = "123456789";
 		String encryptContent = "GErJ7UkNuYyLLUfrtcUI8acYb+C3VBC0e1Eo8rNtNIq0KskWz2bbh3x2U8K7R06bl6ckrd+unm0Ku/LpcCbdByAyrOhxDJx07WwX8TGZvlbQCWYa3Rhh2Fe+yB8QEG0rOplMvhxocAz8NEcfLFHfHjHULsbJqnPn2tl3u5fL79Co9PRSEg/m9SiWcF2KwQJ3XLNypvQ1wfPN/CFitdSAsZ8HfVXtxGOL6DxEfN+nevsEhRawW6+Jfzs0iDQmJi/llSJzEP8LWZm7h6fBitF+zFrN3s5aLFaXQl7vUxKlNvQZTQyySNvTOhlK5oT4SlU/yXmFBDOlL6GNuNXf7Emv5g==";
 2. 生成签名
+
 	1 ) 获取请求参数json
 		String json = 
 		{
@@ -68,6 +69,7 @@
 			"timestamp": "1533718828",
 			"content": "GErJ7UkNuYyLLUfrtcUI8acYb+C3VBC0e1Eo8rNtNIq0KskWz2bbh3x2U8K7R06bl6ckrd+unm0Ku/LpcCbdByAyrOhxDJx07WwX8TGZvlbQCWYa3Rhh2Fe+yB8QEG0rOplMvhxocAz8NEcfLFHfHjHULsbJqnPn2tl3u5fL79Co9PRSEg/m9SiWcF2KwQJ3XLNypvQ1wfPN/CFitdSAsZ8HfVXtxGOL6DxEfN+nevsEhRawW6+Jfzs0iDQmJi/llSJzEP8LWZm7h6fBitF+zFrN3s5aLFaXQl7vUxKlNvQZTQyySNvTOhlK5oT4SlU/yXmFBDOlL6GNuNXf7Emv5g=="
 		}
+
 	2 ) 	获取加签字符串
 		按照ASCII码的顺序对参数名进行排序(使用 UTF-8 编码，且进行了 URI 编码，十六进制字符必须大写，如‘:’会被编码为'%3A'，空格被编码为'%20')。例如，下面是请求参数的原始顺序，进行过编码后。
 		https://api.biex.com/api/v1/order/order?
@@ -79,6 +81,7 @@
 		&sign_type=RSA2
 		&timestamp=1533718828
 		&content=GErJ7UkNuYyLLUfrtcUI8acYb+C3VBC0e1Eo8rNtNIq0KskWz2bbh3x2U8K7R06bl6ckrd+unm0Ku/LpcCbdByAyrOhxDJx07WwX8TGZvlbQCWYa3Rhh2Fe+yB8QEG0rOplMvhxocAz8NEcfLFHfHjHULsbJqnPn2tl3u5fL79Co9PRSEg/m9SiWcF2KwQJ3XLNypvQ1wfPN/CFitdSAsZ8HfVXtxGOL6DxEfN+nevsEhRawW6+Jfzs0iDQmJi/llSJzEP8LWZm7h6fBitF+zFrN3s5aLFaXQl7vUxKlNvQZTQyySNvTOhlK5oT4SlU/yXmFBDOlL6GNuNXf7Emv5g==
+
 	3 ) 进行RSA256签名
 		签名密钥: PrivateKey
 		```

@@ -456,8 +456,8 @@ Response:
 ```
 data description 
 
- ```
-        symbol: symbol
+```
+    symbol: symbol
 	amount: Order amount
 	canceledAt: Order cancellation time
 	createdAt: Order creation time
@@ -471,7 +471,7 @@ data description
 	state: Order Status：pre-submitted, submitted, partial-filled, filled, canceled
 	type: market, limit
 	direct: buy, sell
- ```
+```
 #### GET /order/deal_info
 Request: 
 
@@ -501,18 +501,19 @@ Response:
 }
 ```
 data description 
-  ```
-        symbol : symbol
-	createDate : Transaction time
-	filledAmount : Volume
-	filledFees : Transaction fee
-	id : Order transaction record ID
-	matchId : Match ID
-	orderId : Order ID
-	price : deal price
-	source : Order source
-	type : market, limit
-  ```
+
+```
+    symbol : symbol
+    createDate : Transaction time
+ 	filledAmount : Volume
+ 	filledFees : Transaction fee
+ 	id : Order transaction record ID
+ 	matchId : Match ID
+ 	orderId : Order ID
+ 	price : deal price
+ 	source : Order source
+ 	type : market, limit
+```
 #### GET /order/order_current
 Request: 
 

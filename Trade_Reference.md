@@ -320,7 +320,7 @@ data description
     txHash : Transaction hash
 ```
 ### Trade Request
-#### POST /order/order
+#### POST /order/orders
 Request: 
 
 | param   | required  | data type      | description  | default   | value range   |

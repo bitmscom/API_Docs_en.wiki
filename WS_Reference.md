@@ -43,7 +43,8 @@ Response recent Ticker
         "last":2478.51,
         "change":0.002,
         "timestamp":1411718074965,
-        "volume":49020.30
+        "volume":49020.30,
+        "idxAvg":"6321.50000000"
     }
 }
 ```
@@ -61,7 +62,8 @@ After subscribe,you will receive updates upon any change.
         "last":2478.51,
         "change":0.002,
         "timestamp":1411718074965,
-        "volume":49020.30
+        "volume":49020.30,
+        "idxAvg":"6321.50000000"
     }
 }
 ```

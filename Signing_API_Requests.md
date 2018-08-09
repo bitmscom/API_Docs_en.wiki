@@ -32,7 +32,7 @@ For security reasons, API requests other than the Quotes API must be signed. A l
 		String content = 
 		{
 			"api_key": "c821db84-6fbd-11e4-a9e3-c86000d26d7c",
-			"symbol": "biex_eth",
+			"symbol": "btc2usd",
 			"type": "buy",
 			"price": "680",
 			"amount": "1.0"

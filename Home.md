@@ -6,7 +6,7 @@ Bitms： www.bitms.com
 
 # REST API
 
-* [Request](REST_Request)
+* [REST_Request](REST_Request)
 * [Quotation Reference](REST_Reference)
 * [Signing API Requests(Important)](Signing_API_Requests)
 * [Trade Reference](Trade_Reference)

@@ -2,7 +2,7 @@
 
 ### SSL Websocket Connection
 
-> biex: wss://api.app.com/ws/v1
+> bitms: wss://api.bitms.com/ws/v1
 
 ### Channel
 

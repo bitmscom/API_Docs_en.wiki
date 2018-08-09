@@ -34,18 +34,18 @@ Response:
 	"status": "ok",
 	"data": [
 		{
-			"baseCurrency": "BIEX",
+			"baseCurrency": "USD",
 			"quoteCurrency": "BTC",
 			"pricePrecision": "8",
 			"amountPrecision": "0",
-			"symbolPartition": "biex"
+			"symbolPartition": "bitms"
 		},
 		{
 			"baseCurrency": "BTC",
 			"quoteCurrency": "EUR",
 			"pricePrecision": "2",
 			"amountPrecision": "4",
-			"symbolPartition": "biex"
+			"symbolPartition": "bitms"
 		}
 	]
 }
@@ -82,7 +82,7 @@ Response:
 	"status": "ok",
 	"data": {
 		"id": 111998892555374592,
-		"accountName": "yukai0625@qq.com",
+		"accountName": "test10@qq.com",
 		"lang": "zh_CN",
 		"accountStatus": "working"
 	}
@@ -101,7 +101,7 @@ Request:
 
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
-| currency    | false| string | currency  |   | biex, btc, eth...|
+| currency    | false| string | currency  |   |  btc, usd...|
 
 Response:
 ```
@@ -129,7 +129,7 @@ Request:
 
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
-| symbol    | false  | string | symbol  |   | biex2eth, btc2usd, jop2eth...|
+| symbol    | false  | string | symbol  |   |  btc2usd...|
 
 Response:
 ```
@@ -205,7 +205,7 @@ Request:
 
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
-| currency    | true  | string | Currency  |   | biex, btc, eth...|
+| currency    | true  | string | Currency  |   |  btc, usd...|
 | page    | false  | Integer | Current page number  | 1  | |
 | rows    | false  | Integer | Number of pages per page  | 10  | |
 
@@ -277,7 +277,7 @@ Request:
 
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
-| currency    | true  | string | currency  |   | biex, btc, eth...|
+| currency    | true  | string | currency  |   | btc, usd...|
 | page    | false  | Integer | Current page number  | 1  |  |
 | rows    | false  | Integer | Number of pages per page  | 10  |  |
 
@@ -325,7 +325,7 @@ Request:
 
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
-| symbol    | true  | string | symbol  |   | biex2eth, btc2usd...|
+| symbol    | true  | string | symbol  |   |  btc2usd...|
 | type    | true  | string | Transaction Type: market, limit  |   |  |
 | direct    | true  | string | Transaction direction: buy, sell  |   |  |
 | amount    | true  | string | Number of orders  |   |  |
@@ -347,7 +347,7 @@ Request:
 
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
-| symbol    | true  | string | Transaction pair combination, using ',' split  |   | biex2eth, btc2usd...|
+| symbol    | true  | string | Transaction pair combination, using ',' split  |   | btc2usd...|
 | type    | true  | string | Transaction Type: market, limit  |   |  |
 | direct    | true  | string | Transaction direction: buy, sell  |   |  |
 | amount    | true  | string | Number of orders  |   |  |
@@ -437,7 +437,7 @@ Response:
 {
 	"status": "ok",
 	"data": {
-		"symbol": "biex2eth",
+		"symbol": "btc2usd",
 		"amount": "1",
 		"canceledAt": "58712982",
 		"createdAt": "12323423",
@@ -485,7 +485,7 @@ Response:
 	"status": "ok",
 	"data": [
 		{
-			"symbol": "biex2eth",
+			"symbol": "btc2usd",
 			"createDate": "2786167789986",
 			"filledAmount": "0.1",
 			"filledFees": "0.001",
@@ -519,7 +519,7 @@ Request:
 
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
-| symbol    | true  | string | symbol  |   | biex2eth, btc2usd, cat2eth...|
+| symbol    | true  | string | symbol  |   | btc2usd...|
 | page    | false  | Integer | Current page number  | 1   |   |
 | rows    | false  | Integer | Number of pages per page  | 10  |   |
 | startData  | false  | Long | Query start date (timestamp format)  |   |   |
@@ -580,7 +580,7 @@ Request:
 
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
-| symbol    | true  | string | symbol  |   | biex2eth, btc2usd, cat2eth...|
+| symbol    | true  | string | symbol  |   | btc2usd...|
 | page    | false  | Integer | Current page number  | 1   |   |
 | rows    | false  | Integer | Number of pages per page  | 10  |   |
 | type    | true  | string | Transaction Type: market, limit  |   |  |

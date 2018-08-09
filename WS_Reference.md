@@ -6,7 +6,7 @@
 
 | key         | necessary  | type     | description   | value |
 | --- | ---  | --- | --- | --- |
-| symbol | true  | string | Pairs | btc2usd, bnb2eth, jop2eth.... |
+| symbol | true  | string | Pairs | btc2usd .... |
 
 
 ## Request Ticker
@@ -78,7 +78,7 @@ depth.$symbol
 ```
 | key | necessary| type | description | value |
 | --- | --- | --- | --- | --- |
-| symbol | true  | string | Pairs | btc2usd, bnb2eth, jop2eth.... |
+| symbol | true  | string | Pairs | btc2usd .... |
 
 **example**
 
@@ -186,7 +186,7 @@ After subscribe,you will receive updates upon any change.
 
 | key         | necessary  | type     | description   | value |
 | --- | ---  | --- | --- | --- |
-| symbol | true  | string | Pairs | btc2usd, bnb2eth, jop2eth... |
+| symbol | true  | string | Pairs | btc2usd ... |
 | type | true | string | KLine period | 1m, 5m, 15m, 30m, day, hour |
 
 #### example

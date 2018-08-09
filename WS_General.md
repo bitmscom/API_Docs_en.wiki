@@ -15,7 +15,7 @@ Requesting and subscribing to the data need to use the `channel`
 | Trades  | trades.$symbol  |                                          |
 | KLine         | kline.$type.$symbol | $type ：{ 1m, 5m, 15m, 30m, day, hour } |
 
-`$symbol` ： { btc2usd, bnb2eth, jop2eth ... }
+`$symbol` ： { btc2usd ... }
 
 ### Subscribe
 

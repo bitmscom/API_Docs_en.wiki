@@ -101,7 +101,7 @@ Request:
 
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
-| currency    | false  | string | currency  |   | biex, btc, eth...|
+| currency    | false| string | currency  |   | biex, btc, eth...|
 
 Response:
 ```
@@ -278,8 +278,8 @@ Request:
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
 | currency    | true  | string | currency  |   | biex, btc, eth...|
-| page    | false  | Integer | Current page number  | 1  | 1 |
-| rows    | false  | Integer | Number of pages per page  | 10  | 10 |
+| page    | false  | Integer | Current page number  | 1  |  |
+| rows    | false  | Integer | Number of pages per page  | 10  |  |
 
 Response:
 ```
@@ -326,8 +326,8 @@ Request:
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
 | symbol    | true  | string | symbol  |   | biex2eth, btc2usd...|
-| type    | true  | string | market, limit  |   |  |
-| direct    | true  | string | buy, sell  |   |  |
+| type    | true  | string | Transaction Type: market, limit  |   |  |
+| direct    | true  | string | Transaction direction: buy, sell  |   |  |
 | amount    | true  | string | Number of orders  |   |  |
 | price    | true  | string | Entrusted price (required when type is limit)  |   |  |
 
@@ -348,8 +348,8 @@ Request:
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
 | symbol    | true  | string | Transaction pair combination, using ',' split  |   | biex2eth, btc2usd...|
-| type    | true  | string | market, limit  |   |  |
-| direct    | true  | string | buy, sell |   |  |
+| type    | true  | string | Transaction Type: market, limit  |   |  |
+| direct    | true  | string | Transaction direction: buy, sell  |   |  |
 | amount    | true  | string | Number of orders  |   |  |
 | price    | true  | string | Entrusted price (required when type is limit)  |   |  |
 
@@ -455,8 +455,9 @@ Response:
 }
 ```
 data description 
-```
-    symbol: symbol
+
+ ```
+        symbol: symbol
 	amount: Order amount
 	canceledAt: Order cancellation time
 	createdAt: Order creation time
@@ -470,7 +471,7 @@ data description
 	state: Order Status：pre-submitted, submitted, partial-filled, filled, canceled
 	type: market, limit
 	direct: buy, sell
-```
+ ```
 #### GET /order/deal_info
 Request: 
 
@@ -500,8 +501,8 @@ Response:
 }
 ```
 data description 
-```
-    symbol : symbol
+  ```
+        symbol : symbol
 	createDate : Transaction time
 	filledAmount : Volume
 	filledFees : Transaction fee
@@ -511,7 +512,7 @@ data description
 	price : deal price
 	source : Order source
 	type : market, limit
-```
+  ```
 #### GET /order/order_current
 Request: 
 
@@ -581,8 +582,8 @@ Request:
 | symbol    | true  | string | symbol  |   | biex2eth, btc2usd, cat2eth...|
 | page    | false  | Integer | Current page number  | 1   |   |
 | rows    | false  | Integer | Number of pages per page  | 10  |   |
-| type    | false  | string | Order Type  |   | market, limit |
-| direct    | false  | string | Order direction  |   | buy, sell |
+| type    | true  | string | Transaction Type: market, limit  |   |  |
+| direct    | true  | string | Transaction direction: buy, sell  |   |  |
 | states    | false  | string | Order status combination, Use ',' to split. (pre-submitted, submitted, partial-filled, filled, canceled)  |   |   |
 | startData  | false  | Long | Query start date (timestamp format)  |   |   |
 | endData    | false  | Long | Query end date (timestamp format)  |   |   |

@@ -17,6 +17,7 @@ Response:
      "name":"BIEX",                     //currency name
      "timestamp":1526578798 		//time stamp
      "volume":"10532696.39199642"	//The latest 24 hour volume
+     "idxAvg":"6353.00000000"           //Average price of index
   },
   "bnb2eth" : {
      "ask":"23.36",			
@@ -28,6 +29,7 @@ Response:
      "name":"BNB",		
      "timestamp":1526577528 		
      "volume":"10532579.39193642"	
+     "idxAvg":"6353.00000000"
   }
   // more data here
 }
@@ -43,6 +45,7 @@ Response:
      name:currency name
      timestamp:time stamp
      volume:The latest 24 hour volume
+     idxAvg:Average price of index
 ```
 Example: 
 
@@ -52,15 +55,16 @@ Request:
 Response:
 	{
            "btc2usd" : {
-                "ask":"33.16",			//Sell price
-                "bid":"33.15",			//Buy price
-                "change":"0.001"		        //Rise and fall
-                "high":"34.15",			//The highest price
-                "last":"33.15",			//Latest transaction price
-                "low":"32.05",			//Minimum price
+                "ask":"33.16",			   //Sell price
+                "bid":"33.15",			   //Buy price
+                "change":"0.001"		   //Rise and fall
+                "high":"34.15",			   //The highest price
+                "last":"33.15",			   //Latest transaction price
+                "low":"32.05",			   //Minimum price
                 "name":"BIEX",                     //currency name
-                "timestamp":1526578798 		//time stamp
-                "volume":"10532696.39199642"	//The latest 24 hour volume
+                "timestamp":1526578798 		   //time stamp
+                "volume":"10532696.39199642"	   //The latest 24 hour volume
+                "idxAvg":"6353.00000000"           //Average price of index
              },
              "bnb2eth" : {
                 "ask":"23.36",			
@@ -71,7 +75,8 @@ Response:
                 "low":"29.68",	
                 "name":"BNB",		
                 "timestamp":1526577528 		
-                "volume":"10532579.39193642"	
+                "volume":"10532579.39193642"
+                "idxAvg":"6353.00000000"	
               }
               // more data here
         }
@@ -98,6 +103,7 @@ Response:
      "low":"32.05",			//Minimum price
      "timestamp":1526578798 		//time stamp
      "volume":"10532696.39199642"	//The latest 24 hour volume
+     "idxAvg":"6353.00000000"           //Average price of index
   }
 
 ```
@@ -111,6 +117,7 @@ data description
      low:Minimum price
      timestamp:time stamp
      volume:The latest 24 hour volume
+     idxAvg:Average price of index
 ```
 
 Example: 
@@ -128,6 +135,7 @@ Response:
 	     "low":"32.05",
 	     "timestamp":1526578798 
 	     "volume":"10532696.39199642"
+             "idxAvg":"6353.00000000"
 	}
 ```
 

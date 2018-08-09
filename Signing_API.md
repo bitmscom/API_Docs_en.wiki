@@ -39,11 +39,10 @@ For security reasons, API requests other than the Quotes API must be signed. A l
 		}
 	2 ) Get the encrypted character string and add it to the request parameter
 	
-		Content encryption uses AES encryption, which needs to be added to the public parameters after encryption.
+	Content encryption uses AES encryption, which needs to be added to the public parameters after encryption.
 		
-		String encrypt = "123456789";
-		
-		String encryptContent = "GErJ7UkNuYyLLUfrtcUI8acYb+C3VBC0e1Eo8rNtNIq0KskWz2bbh3x2U8K7R06bl6ckrd+unm0Ku/LpcCbdByAyrOhxDJx07WwX8TGZvlbQCWYa3Rhh2Fe+yB8QEG0rOplMvhxocAz8NEcfLFHfHjHULsbJqnPn2tl3u5fL79Co9PRSEg/m9SiWcF2KwQJ3XLNypvQ1wfPN/CFitdSAsZ8HfVXtxGOL6DxEfN+nevsEhRawW6+Jfzs0iDQmJi/llSJzEP8LWZm7h6fBitF+zFrN3s5aLFaXQl7vUxKlNvQZTQyySNvTOhlK5oT4SlU/yXmFBDOlL6GNuNXf7Emv5g==";
+		    String encrypt = "123456789";
+		    String encryptContent = "GErJ7UkNuYyLLUfrtcUI8acYb+C3VBC0e1Eo8rNtNIq0KskWz2bbh3x2U8K7R06bl6ckrd+unm0Ku/LpcCbdByAyrOhxDJx07WwX8TGZvlbQCWYa3Rhh2Fe+yB8QEG0rOplMvhxocAz8NEcfLFHfHjHULsbJqnPn2tl3u5fL79Co9PRSEg/m9SiWcF2KwQJ3XLNypvQ1wfPN/CFitdSAsZ8HfVXtxGOL6DxEfN+nevsEhRawW6+Jfzs0iDQmJi/llSJzEP8LWZm7h6fBitF+zFrN3s5aLFaXQl7vUxKlNvQZTQyySNvTOhlK5oT4SlU/yXmFBDOlL6GNuNXf7Emv5g==";
 		
 2. Generate signature
 

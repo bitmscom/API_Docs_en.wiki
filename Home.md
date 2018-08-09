@@ -8,8 +8,8 @@ Bitms： www.bitms.com
 
 * [Request](REST_Request)
 * [Quotation Reference](REST_Reference)
+* [Signing API Requests(Important)](Signing_API_Requests)
 * [Trade Reference](Trade_Reference)
-* [Signing API Requests(Important)](Signing_API)
 
 # Websocket API
 

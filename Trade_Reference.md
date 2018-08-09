@@ -4,6 +4,7 @@
 
 #### GET /common/currencys 
 Request: none
+
 Response:
 ```
 {
@@ -26,6 +27,7 @@ data description
 ```
 #### GET /common/symbols
 Request: none
+
 Response:
 ```
 {
@@ -58,6 +60,7 @@ data description
 ```
 #### GET /common/timestamp
 Request: none
+
 Response:
 ```
 {
@@ -72,6 +75,7 @@ data description
 ### Account Request
 #### GET /account/info
 Request: none
+
 Response:
 ```
 {

@@ -161,7 +161,7 @@ data description
      loanAmount : Borrowing amount
      usableAmount : Available Balance
 ```
-#### GET /fund/withdraw
+#### POST /fund/withdraw
 Request: 
 
 | param   | required  | data type      | description  | default   | value range   |
@@ -182,7 +182,7 @@ data description
 ```
      data : Withdrawal ID 
 ```
-#### GET /fund/withdraw_cancel
+#### POST /fund/withdraw_cancel
 Request: 
 
 | param   | required  | data type      | description  | default   | value range   |
@@ -320,7 +320,7 @@ data description
     txHash : Transaction hash
 ```
 ### Trade Request
-#### GET /order/order
+#### POST /order/order
 Request: 
 
 | param   | required  | data type      | description  | default   | value range   |
@@ -342,7 +342,7 @@ data description
 ```
     data : Order ID
 ```
-#### GET /order/order_batch 
+#### POST /order/order_batch 
 Request: 
 
 | param   | required  | data type      | description  | default   | value range   |
@@ -376,7 +376,7 @@ data description
     result : Order Status
     errorMsg : Error message returned when the order fails
 ```
-#### GET /order/order_cancel
+#### POST /order/order_cancel
 Request: 
 
 | param   | required  | data type      | description  | default   | value range   |
@@ -394,7 +394,7 @@ data description
 ```
     data : Order ID
 ```
-#### GET /order/order_cancel_batch
+#### POST /order/order_cancel_batch
 Request: 
 
 | param   | required  | data type      | description  | default   | value range   |

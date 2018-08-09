@@ -12,24 +12,24 @@ Response:
      "bid":"33.15",			//Buy price
      "change":"0.001"		        //Rise and fall
      "high":"34.15",			//The highest price
+     "idxAvg":"6353.00000000"           //Average price of index
      "last":"33.15",			//Latest transaction price
      "low":"32.05",			//Minimum price
      "name":"BIEX",                     //currency name
      "timestamp":1526578798 		//time stamp
      "volume":"10532696.39199642"	//The latest 24 hour volume
-     "idxAvg":"6353.00000000"           //Average price of index
   },
   "bnb2eth" : {
      "ask":"23.36",			
      "bid":"22.25",			
      "change":"0.008"		        
-     "high":"32.35",			
+     "high":"32.35",
+     "idxAvg":"6253.00000000",			
      "last":"30.05",			
      "low":"29.68",	
      "name":"BNB",		
      "timestamp":1526577528 		
-     "volume":"10532579.39193642"	
-     "idxAvg":"6353.00000000"
+     "volume":"10532579.39193642"
   }
   // more data here
 }
@@ -40,12 +40,12 @@ Response:
      bid:Buy price
      change:Rise and fall
      high:The highest price
+     idxAvg:Average price of index
      last:Latest transaction price
      low:Minimum price
      name:currency name
      timestamp:time stamp
      volume:The latest 24 hour volume
-     idxAvg:Average price of index
 ```
 Example: 
 
@@ -59,24 +59,24 @@ Response:
                 "bid":"33.15",			   //Buy price
                 "change":"0.001"		   //Rise and fall
                 "high":"34.15",			   //The highest price
+                "idxAvg":"6353.00000000",          //Average price of index
                 "last":"33.15",			   //Latest transaction price
                 "low":"32.05",			   //Minimum price
                 "name":"BIEX",                     //currency name
                 "timestamp":1526578798 		   //time stamp
                 "volume":"10532696.39199642"	   //The latest 24 hour volume
-                "idxAvg":"6353.00000000"           //Average price of index
              },
              "bnb2eth" : {
                 "ask":"23.36",			
                 "bid":"22.25",			
                 "change":"0.008"		        
-                "high":"32.35",			
+                "high":"32.35",	
+                "idxAvg":"6253.00000000",		
                 "last":"30.05",			
                 "low":"29.68",	
                 "name":"BNB",		
-                "timestamp":1526577528 		
-                "volume":"10532579.39193642"
-                "idxAvg":"6353.00000000"	
+                "timestamp":1526577528, 		
+                "volume":"10532579.39193642"	
               }
               // more data here
         }
@@ -99,11 +99,11 @@ Response:
      "bid":"33.15",			//Buy price
      "change":"0.001"		        //Rise and fall
      "high":"34.15",			//The highest price
+     "idxAvg":"6353.00000000",          //Average price of index
      "last":"33.15",			//Latest transaction price
      "low":"32.05",			//Minimum price
      "timestamp":1526578798 		//time stamp
      "volume":"10532696.39199642"	//The latest 24 hour volume
-     "idxAvg":"6353.00000000"           //Average price of index
   }
 
 ```
@@ -113,11 +113,11 @@ data description
      bid:Buy price
      change:Rise and fall
      high:The highest price
+     idxAvg:Average price of index
      last:Latest transaction price
      low:Minimum price
      timestamp:time stamp
      volume:The latest 24 hour volume
-     idxAvg:Average price of index
 ```
 
 Example: 
@@ -131,11 +131,11 @@ Response:
 	     "bid":"33.15",
 	     "change":"0.001"
 	     "high":"34.15",
+             "idxAvg":"6353.00000000",
 	     "last":"33.15",
 	     "low":"32.05",
 	     "timestamp":1526578798 
 	     "volume":"10532696.39199642"
-             "idxAvg":"6353.00000000"
 	}
 ```
 

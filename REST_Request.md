@@ -4,4 +4,4 @@
 4. HTTPS is required.
 5. Server respond: Server processes request and returns data to users in JSON format after authentication check.
 6. Each IP address can send maximum of 2 https requests within 1 seconds.
-7. All of the trading pairs in biex.com are supported.
+7. All of the trading pairs in bitms.com are supported.

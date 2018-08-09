@@ -15,22 +15,10 @@ Response:
      "idxAvg":"6353.00000000"           //Average price of index
      "last":"33.15",			//Latest transaction price
      "low":"32.05",			//Minimum price
-     "name":"BIEX",                     //currency name
+     "name":"BTC",                     //currency name
      "timestamp":1526578798 		//time stamp
      "volume":"10532696.39199642"	//The latest 24 hour volume
   },
-  "bnb2eth" : {
-     "ask":"23.36",			
-     "bid":"22.25",			
-     "change":"0.008"		        
-     "high":"32.35",
-     "idxAvg":"6253.00000000",			
-     "last":"30.05",			
-     "low":"29.68",	
-     "name":"BNB",		
-     "timestamp":1526577528 		
-     "volume":"10532579.39193642"
-  }
   // more data here
 }
 ```
@@ -62,22 +50,10 @@ Response:
                 "idxAvg":"6353.00000000",          //Average price of index
                 "last":"33.15",			   //Latest transaction price
                 "low":"32.05",			   //Minimum price
-                "name":"BIEX",                     //currency name
+                "name":"BTC",                     //currency name
                 "timestamp":1526578798 		   //time stamp
                 "volume":"10532696.39199642"	   //The latest 24 hour volume
              },
-             "bnb2eth" : {
-                "ask":"23.36",			
-                "bid":"22.25",			
-                "change":"0.008"		        
-                "high":"32.35",	
-                "idxAvg":"6253.00000000",		
-                "last":"30.05",			
-                "low":"29.68",	
-                "name":"BNB",		
-                "timestamp":1526577528, 		
-                "volume":"10532579.39193642"	
-              }
               // more data here
         }
 ```
@@ -89,7 +65,7 @@ Request:
 
 | Param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
-| symbol    | true  | string | Pairs  |   | btc2usd, bnb2eth, jop2eth...|
+| symbol    | true  | string | Pairs  |   | btc2usd...|
 
 Response: 
 
@@ -154,7 +130,7 @@ Request:
 
 | Param   | required  | data type      | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| symbol     | true  | string | trading asset    |       | btc2usd, bnb2eth, jop2eth... |
+| symbol     | true  | string | trading asset    |       | btc2usd... |
 
 
 Response :
@@ -202,7 +178,7 @@ Request:
 
 | Param   | required  | data type      | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| symbol     | true  | string | trading asset    |       | btc2usd, bnb2eth, jop2eth... |
+| symbol     | true  | string | trading asset    |       | btc2usd,... |
 
 Response: 
 
@@ -251,7 +227,7 @@ Request:
 
 | Param | required  | data type      | description  | default   | value range  |
 | ------------ | ----- | ------ | ----- | ----- | ------- |
-| symbol       | true  | string | trading asset  |  | btc2usd, bnb2eth, jop2eth...   |
+| symbol       | true  | string | trading asset  |  | btc2usd...   |
 | type       | true  | string |    |    | 1m, 5m, 15m, 30m, day, hour |
 
 Response: 

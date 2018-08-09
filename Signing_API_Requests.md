@@ -64,7 +64,7 @@ For security reasons, API requests other than the Quotes API must be signed. A l
 	
 	The parameter names are sorted in ASCII order (UTF-8 encoding, and URI encoding, hexadecimal characters must be capitalized, such as ':' will be encoded as '%3A', spaces are encoded as '% 20'). For example, the following is the original order of the request parameters, after encoding.
 		
-		https://api.biex.com/api/v1/order/order?
+		https://api.bitms.com/api/v1/order/order?
 		charset=utf-8
 		&encrypt_key=123456789
 		&api_key=8z4N6PF7qPD2VisGCgr5CkNzsWpzZRAevgfdTWLmXIeqVtRmfy1wWY4EcblG2hEF
@@ -87,7 +87,7 @@ For security reasons, API requests other than the Quotes API must be signed. A l
 	Add the above value as the value of the parameter sign to the API request. When you add this parameter to a request, the value must be URI encoded.
     Ultimately, the API request sent to the server should be:
 		
-		https://api.biex.com/api/v1/order/order?
+		https://api.bitms.com/api/v1/order/order?
 		charset=utf-8
 		&encrypt_key=123456789
 		&api_key=8z4N6PF7qPD2VisGCgr5CkNzsWpzZRAevgfdTWLmXIeqVtRmfy1wWY4EcblG2hEF

@@ -342,40 +342,7 @@ data description
 ```
     data : Order ID
 ```
-#### POST /order/order_batch 
-Request: 
 
-| param   | required  | data type      | description  | default   | value range   |
-| ------------ | ----- | ------ | -----  | ---  |  ----------- |
-| symbol    | true  | string | Transaction pair combination, using ',' split  |   | btc2usd...|
-| type    | true  | string | Transaction Type: market, limit  |   |  |
-| direct    | true  | string | Transaction direction: buy, sell  |   |  |
-| amount    | true  | string | Number of orders  |   |  |
-| price    | true  | string | Entrusted price (required when type is limit)  |   |  |
-
-Response:
-```
-{
-	"status": "ok",
-	"data": [
-		{
-			"result": "success",
-			"orderId": 212323432
-		},
-		{
-			"result": "failed",
-			"errorMsg": "Ask price [1000, 9000]"
-		},
-		...
-	]
-}
-```
-data description 
-```
-    orderId : Order ID
-    result : Order Status
-    errorMsg : Error message returned when the order fails
-```
 #### POST /order/order_cancel
 Request: 
 

@@ -14,15 +14,15 @@ For security reasons, API requests other than the Quotes API must be signed. A l
 * Encoding format (charset): The encoding format requested, such as utf-8, gbk, gb2312, etc.
 * Content encryption key (encrypt_key): aes key, random value
 * API key (api_key) : User API key
-* Data format (format) : JSON only supported
+* Data format (format) : Only supported JSON
 * Version: The version of the interface being called, fixed at: 1.0
 * Signature type (sign_type) : signature type, default RSA256 signature
-* Timestamp (timestamp) : The time the request was sent, accurate to the millisecond
+* Timestamp (timestamp) : The time of sending request, accurate to milliseconds
 * Business parameter (content): After the business parameter is converted to json, aes is encrypted.
 * Signature (sign): The value calculated by the signature to ensure that the signature is valid and has not been tampered with, and the sign does not participate in the signature.
 
 ### Business parameter
-* Business parameter (content): The service request parameter, the maximum length is not limited, all the request parameters except the public parameters must be placed in this parameter and passed through AES encryption.
+* Business parameter (content): The business request parameter, the maximum length is not limited, all the request parameters except the public parameters must be placed in this parameter and passed through AES encryption.
 
 ## Signature operation and business parameter encryption
 1. Business parameter encryption. Let's take the order request as an example.

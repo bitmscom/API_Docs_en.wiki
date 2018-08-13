@@ -84,7 +84,7 @@ Response:
 		"id": 111998892555374592,
 		"accountName": "test10@qq.com",
 		"lang": "zh_CN",
-		"accountStatus": "working"
+		"accountStatus": "normal"
 	}
 }
 ```
@@ -93,7 +93,7 @@ data description
      id : User ID
      accountName : account name
      lang : Language
-     accountStatus : User status (working, frozen, logout)
+     accountStatus : User status (normal, frozen, logout)
 ```
 ### Fund Request
 #### GET /fund/pureSpotAsset

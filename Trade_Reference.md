@@ -169,7 +169,7 @@ Request:
 | address    | true  | string | Withdrawal address  |   |   |
 | currency    | true  | string | Currency  |   |   |
 | amount    | true  | string | Withdrawal amount  |   |   |
-| trade_pwd    | true  | string | Fund Password  |   |   |
+| fundPwd    | true  | string | Fund Password  |   |   |
 
 Response:
 ```

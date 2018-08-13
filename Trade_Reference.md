@@ -158,7 +158,7 @@ data description
      amount : Account balance
      currency : Currency
      frozenAmount : Freeze balance
-     loanAmount : Borrowing amount
+     loanAmount : Loan amount
      usableAmount : Available Balance
 ```
 #### POST /fund/withdraw
@@ -279,7 +279,7 @@ Request:
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
 | currency    | true  | string | currency  |   | btc, usd...|
 | page    | false  | Integer | Current page number  | 1  |  |
-| rows    | false  | Integer | Number of pages per page  | 10  |  |
+| rows    | false  | Integer | number of lines per page  | 10  |  |
 
 Response:
 ```
@@ -315,7 +315,7 @@ data description
     address : Withdrawal address
     amount : Withdrawal amount
     createTime : Order Created Time (ms)
-    fee : The fee for the order.
+    fee : order fee
     state : Recharge state
     txHash : Transaction hash
 ```
@@ -329,7 +329,7 @@ Request:
 | type    | true  | string | Transaction Type: market, limit  |   |  |
 | direct    | true  | string | Transaction direction: buy, sell  |   |  |
 | amount    | true  | string | Number of orders  |   |  |
-| price    | true  | string | Entrusted price (required when type is limit)  |   |  |
+| price    | true  | string | order price  |   |  |
 
 Response:
 ```

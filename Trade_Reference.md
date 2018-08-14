@@ -498,11 +498,11 @@ Response:
 		"list": [
 			{
 				"amount": 0.01,
-				"createAt": 1533696309128,
+				"createTime": 1533696309128,
 				"direct": "sell",
-				"fieldAmount": 0,
-				"fieldCashAmount": 0,
-				"fieldFees": 0,
+				"dealAmount": 0,
+				"dealCashAmount": 0,
+				"dealFees": 0,
 				"id": 121431966917595136,
 				"price": 19000,
 				"source": "api",
@@ -528,11 +528,11 @@ Response:
 data description 
 ```
 	amount: Number of orders
-	createAt: Order creation time
+	createTime: Order creation time
 	direct: buy, sell
-	fieldAmount: Number of transactions
-	fieldCashAmount: Total amount of transactions
-	fieldFees: Transaction fee
+	dealAmount: Number of transactions
+	dealCashAmount: Total amount of transactions
+	dealFees: Transaction fee
 	id: Order ID
 	price: Order price
 	source: Order source
@@ -562,11 +562,11 @@ Response:
 		"list": [
 			{
 				"amount": 100,
-				"createAt": 1533634492074,
+				"createTime": 1533634492074,
 				"direct": "buy",
-				"fieldAmount": 0,
-				"fieldCashAmount": 0,
-				"fieldFees": 0,
+				"dealAmount": 0,
+				"dealCashAmount": 0,
+				"dealFees": 0,
 				"id": 121172662394294272,
 				"price": 10000,
 				"source": "web",
@@ -592,11 +592,11 @@ Response:
 data description 
 ```
 	amount: Number of orders
-	createAt: Order creation time
+	createTime: Order creation time
 	direct: buy, sell
-	fieldAmount: Number of transactions
-	fieldCashAmount: Total amount of transactions
-	fieldFees: Transaction fee
+	dealAmount: Number of transactions
+	dealCashAmount: Total amount of transactions
+	dealFees: Transaction fee
 	id: Order ID
 	price: Order price
 	source: Order source

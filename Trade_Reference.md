@@ -404,40 +404,42 @@ Response:
 {
 	"status": "ok",
 	"data": {
-		"symbol": "btc2usd",
-		"amount": "1",
-		"canceledAt": "58712982",
-		"createdAt": "12323423",
-		"fieldAmount": "0.1",
-		"fieldCashAmount": "1900",
-		"fieldFees": "0.1",
-		"finishedAt": "3223313",
-		"id": "12323423443",
-		"price": "46000",
-		"source": "api",
-		"state": "filled",
-		"type": "limit",
-		"direct": "buy"
+        "accountId":"115692871901777920",
+        "orderId":"123239394764132352",
+        "price":"9100",
+        "source":"api",
+        "state":"init",
+        "symbol":"btc2usd",
+        "type":"limit",
+        "direct":"buy",
+        "amount":"0.1",
+        "dealAmount":"0.01",
+        "dealBalance":"910",
+        "dealFees":"0.01",
+        "finishedTime":"1534210920767",
+        "cancelTime":"1534210920800",
+        "createTime":"1534210948375"
 	}
 }
 ```
 data description 
 
 ```
-    symbol: symbol
-    amount: Order amount
-    canceledAt: Order cancellation time
-    createdAt: Order creation time
-    fieldAmount: Number of transactions
-    fieldCashAmount: Total amount of transactions
-    fieldFees: Transaction fee 
-    finishedAt: Last transaction time
-    id: Order ID
-    price: Order price
-    source: Order source
-    state: Order Status：pre-submitted, submitted, partial-filled, filled, canceled
-    type: market, limit
-    direct: buy, sell
+        accountId: Account ID
+        orderId: Order ID
+        price: Order price
+        source: Order source
+        state: Order Status：init, noDeal, partialDeal, allDeal, withDrawed
+        symbol: symbol
+        type: market, limit 
+        direct: buy, sell
+        amount: order amount
+        dealAmount: deal amount
+        dealBalance: deal price
+        dealFees: deal fee
+        finishedTime: finished time
+        cancelTime: cancel time
+        createTime: create time
 ```
 #### GET /order/deal_info
 Request: 
@@ -452,16 +454,14 @@ Response:
 	"status": "ok",
 	"data": [
 		{
+		    "dealId":"123590577030721536",
+        	"orderId":"123590473188118528",
 			"symbol": "btc2usd",
-			"createDate": "2786167789986",
-			"filledAmount": "0.1",
-			"filledFees": "0.001",
-			"id": "119618865763192832",
-			"matchId": "113551292940423168",
-			"orderId": "113496842200682496",
-			"price": "7800",
-			"source": "api",
-			"type": "limit"
+			"dealAmount":"0.01",
+			"dealBalance":"90",
+			"createTime":"1534210948533",
+			"source":"api",
+			"type":"buy"
 		},
 		...
 	]
@@ -470,16 +470,14 @@ Response:
 data description 
 
 ```
-    symbol : symbol
-    createDate : Transaction time
-    filledAmount : Volume
-    filledFees : Transaction fee
-    id : Order transaction record ID
-    matchId : Match ID
-    orderId : Order ID
-    price : deal price
-    source : Order source
-    type : market, limit
+    dealId: Order transaction record ID
+    orderId: Order ID
+    symbol: symbol
+    dealAmount: deal amount
+    dealBalance: deal price
+    createTime: Transaction time
+    source:Order source
+    type: market, limit
 ```
 #### GET /order/order_current
 Request: 
@@ -489,7 +487,7 @@ Request:
 | symbol    | true  | string | symbol  |   | btc2usd...|
 | page    | false  | Integer | Current page number  | 1   |   |
 | rows    | false  | Integer | Number of pages per page  | 10  |   |
-| startData  | false  | Long | Query start date (timestamp format)  |   |   |
+| startDate  | false  | Long | Query start date (timestamp format)  |   |   |
 | endData    | false  | Long | Query end date (timestamp format)  |   |   |
 
 Response:
@@ -508,7 +506,7 @@ Response:
 				"id": 121431966917595136,
 				"price": 19000,
 				"source": "api",
-				"state": "pre-submitted",
+				"state": "init,
 				"symbol": "btc2usd",
 				"type": "limit"
 			},
@@ -538,7 +536,7 @@ data description
 	id: Order ID
 	price: Order price
 	source: Order source
-	state: pre-submitted, submitting, submitted, partial-filled, filled, canceled
+	state: init, noDeal, partialDeal, allDeal, withDrawed
 	symbol: symbol
 	type: market, limit
 ```
@@ -552,8 +550,8 @@ Request:
 | rows    | false  | Integer | Number of pages per page  | 10  |   |
 | type    | true  | string | Transaction Type: market, limit  |   |  |
 | direct    | true  | string | Transaction direction: buy, sell  |   |  |
-| states    | false  | string | Order status combination, Use ',' to split. (pre-submitted, submitted, partial-filled, filled, canceled)  |   |   |
-| startData  | false  | Long | Query start date (timestamp format)  |   |   |
+| states    | false  | string | Order status combination, Use ',' to split. (init, noDeal, partialDeal, allDeal, withDrawed)  |   |   |
+| startDate  | false  | Long | Query start date (timestamp format)  |   |   |
 | endData    | false  | Long | Query end date (timestamp format)  |   |   |
 
 Response:
@@ -572,7 +570,7 @@ Response:
 				"id": 121172662394294272,
 				"price": 10000,
 				"source": "web",
-				"state": "canceled",
+				"state": "withDrawed",
 				"symbol": "btc2usd",
 				"type": "limit"
 			},
@@ -602,7 +600,7 @@ data description
 	id: Order ID
 	price: Order price
 	source: Order source
-	state: pre-submitted, submitting, submitted, partial-filled, filled, canceled
+	state: init, noDeal, partialDeal, allDeal, withDrawed
 	symbol: symbol
 	type: market, limit
 ```

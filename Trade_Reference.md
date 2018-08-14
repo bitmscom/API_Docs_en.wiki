@@ -488,7 +488,7 @@ Request:
 | page    | false  | Integer | Current page number  | 1   |   |
 | rows    | false  | Integer | Number of pages per page  | 10  |   |
 | startDate  | false  | Long | Query start date (timestamp format)  |   |   |
-| endData    | false  | Long | Query end date (timestamp format)  |   |   |
+| endDate    | false  | Long | Query end date (timestamp format)  |   |   |
 
 Response:
 ```
@@ -501,7 +501,7 @@ Response:
 				"createTime": 1533696309128,
 				"direct": "sell",
 				"dealAmount": 0,
-				"dealCashAmount": 0,
+				"dealBalance": 0,
 				"dealFees": 0,
 				"id": 121431966917595136,
 				"price": 19000,
@@ -531,7 +531,7 @@ data description
 	createTime: Order creation time
 	direct: buy, sell
 	dealAmount: Number of transactions
-	dealCashAmount: Total amount of transactions
+	dealBalance: Total amount of transactions
 	dealFees: Transaction fee
 	id: Order ID
 	price: Order price
@@ -552,7 +552,7 @@ Request:
 | direct    | true  | string | Transaction direction: buy, sell  |   |  |
 | states    | false  | string | Order status combination, Use ',' to split. (init, noDeal, partialDeal, allDeal, withDrawed)  |   |   |
 | startDate  | false  | Long | Query start date (timestamp format)  |   |   |
-| endData    | false  | Long | Query end date (timestamp format)  |   |   |
+| endDate    | false  | Long | Query end date (timestamp format)  |   |   |
 
 Response:
 ```
@@ -565,7 +565,7 @@ Response:
 				"createTime": 1533634492074,
 				"direct": "buy",
 				"dealAmount": 0,
-				"dealCashAmount": 0,
+				"dealBalance": 0,
 				"dealFees": 0,
 				"id": 121172662394294272,
 				"price": 10000,
@@ -595,7 +595,7 @@ data description
 	createTime: Order creation time
 	direct: buy, sell
 	dealAmount: Number of transactions
-	dealCashAmount: Total amount of transactions
+	dealBalance: Total amount of transactions
 	dealFees: Transaction fee
 	id: Order ID
 	price: Order price

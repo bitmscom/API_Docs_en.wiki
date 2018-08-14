@@ -404,21 +404,21 @@ Response:
 {
 	"status": "ok",
 	"data": {
-        "accountId":"115692871901777920",
-        "orderId":"123239394764132352",
-        "price":"9100",
-        "source":"api",
-        "state":"init",
-        "symbol":"btc2usd",
-        "type":"limit",
-        "direct":"buy",
-        "amount":"0.1",
-        "dealAmount":"0.01",
-        "dealBalance":"910",
-        "dealFees":"0.01",
-        "finishedTime":"1534210920767",
-        "cancelTime":"1534210920800",
-        "createTime":"1534210948375"
+		"accountId": "115692871901777920",
+		"orderId": "123239394764132352",
+		"price": "9100",
+		"source": "api",
+		"state": "init",
+		"symbol": "btc2usd",
+		"type": "limit",
+		"direct": "buy",
+		"amount": "0.1",
+		"dealAmount": "0.01",
+		"dealBalance": "910",
+		"dealFees": "0.01",
+		"finishedTime": "1534210920767",
+		"cancelTime": "1534210920800",
+		"createTime": "1534210948375"
 	}
 }
 ```
@@ -454,14 +454,14 @@ Response:
 	"status": "ok",
 	"data": [
 		{
-		    "dealId":"123590577030721536",
-        	"orderId":"123590473188118528",
+			"dealId": "123590577030721536",
+			"orderId": "123590473188118528",
 			"symbol": "btc2usd",
-			"dealAmount":"0.01",
-			"dealBalance":"90",
-			"createTime":"1534210948533",
-			"source":"api",
-			"type":"buy"
+			"dealAmount": "0.01",
+			"dealBalance": "90",
+			"createTime": "1534210948533",
+			"source": "api",
+			"type": "buy"
 		},
 		...
 	]

@@ -415,7 +415,7 @@ Response:
 		"amount": "0.1",
 		"dealAmount": "0.01",
 		"dealBalance": "910",
-		"dealFees": "0.01",
+		"dealFee": "0.01",
 		"finishedTime": "1534210920767",
 		"cancelTime": "1534210920800",
 		"createTime": "1534210948375"
@@ -436,7 +436,7 @@ data description
         amount: order amount
         dealAmount: deal amount
         dealBalance: deal price
-        dealFees: deal fee
+        dealFee: deal fee
         finishedTime: finished time
         cancelTime: cancel time
         createTime: create time
@@ -459,7 +459,7 @@ Response:
 			"symbol": "btc2usd",
 			"dealAmount": "0.01",
 			"dealBalance": "90",
-			"createTime": "1534210948533",
+			"dealTime": "1534210948533",
 			"source": "api",
 			"type": "buy"
 		},
@@ -475,7 +475,7 @@ data description
     symbol: symbol
     dealAmount: deal amount
     dealBalance: deal price
-    createTime: Transaction time
+    dealTime: Transaction time
     source:Order source
     type: market, limit
 ```
@@ -502,7 +502,7 @@ Response:
 				"direct": "sell",
 				"dealAmount": 0,
 				"dealBalance": 0,
-				"dealFees": 0,
+				"dealFee": 0,
 				"id": 121431966917595136,
 				"price": 19000,
 				"source": "api",
@@ -532,7 +532,7 @@ data description
 	direct: buy, sell
 	dealAmount: Number of transactions
 	dealBalance: Total amount of transactions
-	dealFees: Transaction fee
+	dealFee: Transaction fee
 	id: Order ID
 	price: Order price
 	source: Order source
@@ -566,7 +566,7 @@ Response:
 				"direct": "buy",
 				"dealAmount": 0,
 				"dealBalance": 0,
-				"dealFees": 0,
+				"dealFee": 0,
 				"id": 121172662394294272,
 				"price": 10000,
 				"source": "web",
@@ -596,7 +596,7 @@ data description
 	direct: buy, sell
 	dealAmount: Number of transactions
 	dealBalance: Total amount of transactions
-	dealFees: Transaction fee
+	dealFee: Transaction fee
 	id: Order ID
 	price: Order price
 	source: Order source

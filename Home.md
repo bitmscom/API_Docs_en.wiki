@@ -2,7 +2,7 @@ All of the trading pairs in bitms.com are supported.
 
 The root url is: 
 
-Bitms:api.bitms.com
+Bitms: [https://api.bitms.com](https://api.bitms.com)api.bitms.com
 
 # REST API
 

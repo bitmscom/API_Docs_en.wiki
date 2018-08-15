@@ -81,7 +81,6 @@ Response:
 {
 	"status": "ok",
 	"data": {
-		"id": 111998892555374592,
 		"accountName": "test10@qq.com",
 		"lang": "zh_CN",
 		"accountStatus": "normal"
@@ -90,7 +89,6 @@ Response:
 ```
 data description 
 ```
-     id : User ID
      accountName : account name
      lang : Language
      accountStatus : User status (normal, frozen, logout)
@@ -112,7 +110,7 @@ Response:
 			"amount": 0,
 			"currency": "BTC",
 			"frozenAmount": 0,
-			"usableAmount": 0
+			"availableAmount": 0
 		}
 	]
 }
@@ -122,7 +120,7 @@ data description
      currency : Currency
      amount : Account balance
      frozenAmount : Freeze balance
-     usableAmount : Available Balance
+     availableAmount: Available Balance
 ```
 #### GET /fund/leveragedSpotAsset 
 Request: 

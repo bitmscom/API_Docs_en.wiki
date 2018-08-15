@@ -119,8 +119,8 @@ Response:
 ```
 data description 
 ```
-     amount : Account balance
      currency : Currency
+     amount : Account balance
      frozenAmount : Freeze balance
      usableAmount : Available Balance
 ```
@@ -155,8 +155,8 @@ Response:
 ```
 data description 
 ```
-     amount : Account balance
      currency : Currency
+     amount : Account balance
      frozenAmount : Freeze balance
      loanAmount : Loan amount
      usableAmount : Available Balance

@@ -31,11 +31,11 @@ For security reasons, API requests other than the Quotes API must be signed. A l
 	
 		String content = 
 		{
-			"api_key": "c821db84-6fbd-11e4-a9e3-c86000d26d7c",
 			"symbol": "btc2usd",
 			"type": "buy",
 			"price": "680",
-			"amount": "1.0"
+			"amount": "1.0",
+			"direct":"buy"
 		}
 	2 ) Get the encrypted character string and add it to the request parameter
 	
@@ -64,7 +64,7 @@ For security reasons, API requests other than the Quotes API must be signed. A l
 	
 	The parameter names are sorted in ASCII order (UTF-8 encoding, and URI encoding, hexadecimal characters must be capitalized, such as ':' will be encoded as '%3A', spaces are encoded as '% 20'). For example, the following is the original order of the request parameters, after encoding.
 		
-		https://api.bitms.com/api/v1/order/order?
+		https://api.bitms.com/api/v1/order/orders?
 		charset=utf-8
 		&encrypt_key=123456789
 		&api_key=8z4N6PF7qPD2VisGCgr5CkNzsWpzZRAevgfdTWLmXIeqVtRmfy1wWY4EcblG2hEF

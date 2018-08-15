@@ -10,12 +10,12 @@ Response:
   "btc2usd" : {
      "ask":"33.16",			//Sell price
      "bid":"33.15",			//Buy price
-     "change":"0.001"		        //Rise and fall
+     "change":"0.001"		        //Change
      "high":"34.15",			//The highest price
      "idxAvg":"6353.00000000"           //Average price of index
      "last":"33.15",			//Latest transaction price
      "low":"32.05",			//Minimum price
-     "name":"BTC",                     //currency name
+     "name":"BTC",                      //currency name
      "timestamp":1526578798 		//time stamp
      "volume":"10532696.39199642"	//The latest 24 hour volume
   },
@@ -26,7 +26,7 @@ Response:
 ```
      ask:Sell price
      bid:Buy price
-     change:Rise and fall
+     change: Change (percentage value)
      high:The highest price
      idxAvg:Average price of index
      last:Latest transaction price
@@ -43,16 +43,16 @@ Request:
 Response:
 	{
            "btc2usd" : {
-                "ask":"33.16",			   //Sell price
-                "bid":"33.15",			   //Buy price
-                "change":"0.001"		   //Rise and fall
-                "high":"34.15",			   //The highest price
-                "idxAvg":"6353.00000000",          //Average price of index
-                "last":"33.15",			   //Latest transaction price
-                "low":"32.05",			   //Minimum price
-                "name":"BTC",                     //currency name
-                "timestamp":1526578798 		   //time stamp
-                "volume":"10532696.39199642"	   //The latest 24 hour volume
+                "ask":"33.16",			   
+                "bid":"33.15",			  
+                "change":"0.001"		  
+                "high":"34.15",			   
+                "idxAvg":"6353.00000000",         
+                "last":"33.15",			  
+                "low":"32.05",			  
+                "name":"BTC",                      
+                "timestamp":1526578798 		   
+                "volume":"10532696.39199642"	  
              },
               // more data here
         }
@@ -73,7 +73,7 @@ Response:
   {
      "ask":"33.16",			//Sell price
      "bid":"33.15",			//Buy price
-     "change":"0.001"		        //Rise and fall
+     "change":"0.001"		        //Change
      "high":"34.15",			//The highest price
      "idxAvg":"6353.00000000",          //Average price of index
      "last":"33.15",			//Latest transaction price
@@ -87,7 +87,7 @@ data description
 ```
      ask:Sell price
      bid:Buy price
-     change:Rise and fall
+     change:Change(percentage value)
      high:The highest price
      idxAvg:Average price of index
      last:Latest transaction price

@@ -408,7 +408,7 @@ Response:
 		"orderId": "123239394764132352",
 		"price": "9100",
 		"source": "api",
-		"state": "init",
+		"state": "noDeal",
 		"symbol": "btc2usd",
 		"type": "limit",
 		"direct": "buy",
@@ -429,7 +429,7 @@ data description
         orderId: Order ID
         price: Order price
         source: Order source
-        state: Order Status：init, noDeal, partialDeal, allDeal, withDrawed
+        state: Order Status：noDeal, partialDeal, allDeal, withDrawed
         symbol: symbol
         type: market, limit 
         direct: buy, sell
@@ -506,7 +506,7 @@ Response:
 				"id": 121431966917595136,
 				"price": 19000,
 				"source": "api",
-				"state": "init,
+				"state": "noDeal,
 				"symbol": "btc2usd",
 				"type": "limit"
 			},
@@ -536,7 +536,7 @@ data description
 	id: Order ID
 	price: Order price
 	source: Order source
-	state: init, noDeal, partialDeal, allDeal, withDrawed
+	state: noDeal, partialDeal, allDeal, withDrawed
 	symbol: symbol
 	type: market, limit
 ```
@@ -550,7 +550,7 @@ Request:
 | rows    | false  | Integer | Number of pages per page  | 10  |   |
 | type    | true  | string | Transaction Type: market, limit  |   |  |
 | direct    | true  | string | Transaction direction: buy, sell  |   |  |
-| states    | false  | string | Order status combination, Use ',' to split. (init, noDeal, partialDeal, allDeal, withDrawed)  |   |   |
+| states    | false  | string | Order status combination, Use ',' to split. (noDeal, partialDeal, allDeal, withDrawed)  |   |   |
 | startDate  | false  | Long | Query start date (timestamp format)  |   |   |
 | endDate    | false  | Long | Query end date (timestamp format)  |   |   |
 
@@ -600,7 +600,7 @@ data description
 	id: Order ID
 	price: Order price
 	source: Order source
-	state: init, noDeal, partialDeal, allDeal, withDrawed
+	state: noDeal, partialDeal, allDeal, withDrawed
 	symbol: symbol
 	type: market, limit
 ```

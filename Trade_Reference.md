@@ -137,18 +137,20 @@ Response:
 	"status": "ok",
 	"data": [
 		{
-			"amount": 8356,
 			"currency": "USD",
+			"amount": 10.2,
 			"frozenAmount": 0,
 			"loanAmount": 0,
-			"usableAmount": 8356
+			"markAvailableAmount": 6.8,
+			"realAvailableAmount": 6522.1
 		},
 		{
-			"amount": 998,
 			"currency": "BTC",
+			"amount": 4.5,
 			"frozenAmount": 0,
 			"loanAmount": 0,
-			"usableAmount": 998
+			"markAvailableAmount": 14.8465,
+			"realAvailableAmount": 22.4163
 		}
 	]
 }
@@ -159,8 +161,37 @@ data description
      amount : Account balance
      frozenAmount : Freeze balance
      loanAmount : Loan amount
-     usableAmount : Available Balance
+     markAvailableAmount : Mark balance
+     realAvailableAmount : Real balance
 ```
+
+#### GET /fund/leveragedAccountInfo 
+Request: 
+
+| param   | required  | data type      | description  | default   | value range   |
+| ------------ | ----- | ------ | -----  | ---  |  ----------- |
+| symbol    | false  | string | symbol  |   |  btc2usd...|
+
+Response:
+```
+{
+	"status": "ok",
+	"data": {
+	    "accountFundAsset":"10.2",
+	    "accountPositionValue":"0.1089",
+	    "explosionPrice":"0.0000",
+	    "profitAndLoss":"-0.0011"
+	}
+}
+```
+data description 
+```
+     accountFundAsset : Account assets
+     accountPositionValue : Current USD position value
+     explosionPrice : Estimated price
+     profitAndLoss : Week profit and loss
+```
+
 #### POST /fund/withdraw
 Request: 
 
@@ -487,8 +518,13 @@ Request:
 | symbol    | true  | string | symbol  |   | btc2usd...|
 | page    | false  | Integer | Current page number  | 1   |   |
 | rows    | false  | Integer | Number of pages per page  | 10  |   |
-| startDate  | false  | Long | Query start date (timestamp format)  |   |   |
-| endDate    | false  | Long | Query end date (timestamp format)  |   |   |
+| direct    | false  | string | Transaction direction: buy, sell  |   | |
+| type    | false  | string | Transaction Type: market, limit  |   |  |
+
+Request data description
+```
+page and rows are not passed, then all data is queried.
+```
 
 Response:
 ```
@@ -551,8 +587,6 @@ Request:
 | type    | true  | string | Transaction Type: market, limit  |   |  |
 | direct    | true  | string | Transaction direction: buy, sell  |   |  |
 | states    | false  | string | Order status combination, Use ',' to split. (noDeal, partialDeal, allDeal, withDrawed)  |   |   |
-| startDate  | false  | Long | Query start date (timestamp format)  |   |   |
-| endDate    | false  | Long | Query end date (timestamp format)  |   |   |
 
 Response:
 ```

@@ -516,8 +516,8 @@ Request:
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
 | symbol    | true  | string | symbol  |   | btc2usd...|
-| page    | false  | Integer | Current page number  | 1   |   |
-| rows    | false  | Integer | Number of pages per page  | 10  |   |
+| page    | false  | Integer | Current page number  |    |   |
+| rows    | false  | Integer | Number of pages per page  |   |   |
 | direct    | false  | string | Transaction direction: buy, sell  |   | |
 | type    | false  | string | Transaction Type: market, limit  |   |  |
 

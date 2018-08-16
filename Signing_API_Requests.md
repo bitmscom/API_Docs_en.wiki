@@ -11,7 +11,7 @@ For security reasons, API requests other than the Quotes API must be signed. A l
 
 ### Public request parameter
 
-* Encoding format (charset): The encoding format requested, such as utf-8, gbk, gb2312, etc.
+* Encoding format (charset): The encoding format requested, Only supported UTF-8.
 * Content encryption key (encrypt_key): aes key, random value
 * API key (api_key) : User API key
 * Data format (format) : Only supported JSON
@@ -25,32 +25,33 @@ For security reasons, API requests other than the Quotes API must be signed. A l
 * Business parameter (content): The business request parameter, the maximum length is not limited, all the request parameters except the public parameters must be placed in this parameter and passed through AES encryption.
 
 ## Signature operation and business parameter encryption
+
 1. Business parameter encryption. Let's take the order request as an example.
 
 	1 ) Get the json string of the business parameter
+
+		contentJson = "{"symbol":"btc2usd","type":"limit","direct":"sell","amount":0.001,"price":5000}"
+
+	2 ) Get the content parameter
 	
-		String content = 
-		{
-			"symbol": "btc2usd",
-			"type": "buy",
-			"price": "680",
-			"amount": "1.0",
-			"direct":"buy"
-		}
-	2 ) Get the encrypted character string and add it to the request parameter
-	
-	Content encryption uses AES encryption, which needs to be added to the public parameters after encryption.
-		
-		    String encrypt = "123456789";
-		    String encryptContent = "GErJ7UkNuYyLLUfrtcUI8acYb+C3VBC0e1Eo8rNtNIq0KskWz2bbh3x2U8K7R06bl6ckrd+unm0Ku/LpcCbdByAyrOhxDJx07WwX8TGZvlbQCWYa3Rhh2Fe+yB8QEG0rOplMvhxocAz8NEcfLFHfHjHULsbJqnPn2tl3u5fL79Co9PRSEg/m9SiWcF2KwQJ3XLNypvQ1wfPN/CFitdSAsZ8HfVXtxGOL6DxEfN+nevsEhRawW6+Jfzs0iDQmJi/llSJzEP8LWZm7h6fBitF+zFrN3s5aLFaXQl7vUxKlNvQZTQyySNvTOhlK5oT4SlU/yXmFBDOlL6GNuNXf7Emv5g==";
+    The business parameters are AES encrypted and the content value is obtained.
+    Note: For GET requests, the content parameter is placed on the request header just like the public parameter. For POST requests, the content parameter is placed in the body.
+
+		AES encryption key: encrypt = "123456789";
+		AES encryption type: encryptType = "AES";
+		Content is encrypted: encryptContent = "czfWA+2oJG4MQIUh4brHDfsGbCFkGQjlDRaO6++BVY4XFaNEU8tt0LJmkTSrdz+MJdE2w8UZYxBDRQKFi0wq42phXT7wOOl3U4zDIrjgyZQ=";
+		Encode the encrypted string: query=czfWA%2B2oJG4MQIUh4brHDfsGbCFkGQjlDRaO6%2B%2BBVY4XFaNEU8tt0LJmkTSrdz%2BMJdE2w8UZYxBDRQKFi0wq42phXT7wOOl3U4zDIrjgyZQ%3D
+		Finally, serialize the string obtained above to get the content parameter : content: {99, 111, 110, 116, 101, 110, 116, 61 more}
 		
 2. Generate signature
 
 	1 ) Get request parameter json
 	
-		String json = 
+	Note: The content used for signing here is the value of encryptContent.
+	
+		String requestJson = 
 		{
-			"charset": "utf-8",
+			"charset": "UTF-8",
 			"encrypt_key": "123456789",
 			"api_key": "8z4N6PF7qPD2VisGCgr5CkNzsWpzZRAevgfdTWLmXIeqVtRmfy1wWY4EcblG2hEF",
 			"format": "JSON",
@@ -60,41 +61,44 @@ For security reasons, API requests other than the Quotes API must be signed. A l
 			"content": "GErJ7UkNuYyLLUfrtcUI8acYb+C3VBC0e1Eo8rNtNIq0KskWz2bbh3x2U8K7R06bl6ckrd+unm0Ku/LpcCbdByAyrOhxDJx07WwX8TGZvlbQCWYa3Rhh2Fe+yB8QEG0rOplMvhxocAz8NEcfLFHfHjHULsbJqnPn2tl3u5fL79Co9PRSEg/m9SiWcF2KwQJ3XLNypvQ1wfPN/CFitdSAsZ8HfVXtxGOL6DxEfN+nevsEhRawW6+Jfzs0iDQmJi/llSJzEP8LWZm7h6fBitF+zFrN3s5aLFaXQl7vUxKlNvQZTQyySNvTOhlK5oT4SlU/yXmFBDOlL6GNuNXf7Emv5g=="
 		}
 		
-	2 ) Get the tag string
+	2 ) 	Get the waiting for signature string
 	
-	The parameter names are sorted in ASCII order (UTF-8 encoding, and URI encoding, hexadecimal characters must be capitalized, such as ':' will be encoded as '%3A', spaces are encoded as '% 20'). For example, the following is the original order of the request parameters, after encoding.
+	Sort the first letter of the Key in the key-value pair in ascending order, use the '=' stitching between the key-value pairs, and the multiple-key pairs using the '&' stitching
 		
-		https://api.bitms.com/api/v1/order/orders?
-		charset=utf-8
-		&encrypt_key=123456789
-		&api_key=8z4N6PF7qPD2VisGCgr5CkNzsWpzZRAevgfdTWLmXIeqVtRmfy1wWY4EcblG2hEF
-		&format=JSON
-		&version=1.0
-		&sign_type=RSA2
-		&timestamp=1533718828
-		&content=GErJ7UkNuYyLLUfrtcUI8acYb+C3VBC0e1Eo8rNtNIq0KskWz2bbh3x2U8K7R06bl6ckrd+unm0Ku/LpcCbdByAyrOhxDJx07WwX8TGZvlbQCWYa3Rhh2Fe+yB8QEG0rOplMvhxocAz8NEcfLFHfHjHULsbJqnPn2tl3u5fL79Co9PRSEg/m9SiWcF2KwQJ3XLNypvQ1wfPN/CFitdSAsZ8HfVXtxGOL6DxEfN+nevsEhRawW6+Jfzs0iDQmJi/llSJzEP8LWZm7h6fBitF+zFrN3s5aLFaXQl7vUxKlNvQZTQyySNvTOhlK5oT4SlU/yXmFBDOlL6GNuNXf7Emv5g==
+		signContent = "api_key=pFNxpvdQuq9Unv23bhtQVMqI9ybuh3pH9YXf28dRY5MoKP20L74ra3cxgZFrwG13
+                      &charset=UTF-8
+                      &content=czfWA+2oJG4MQIUh4brHDfsGbCFkGQjlDRaO6++BVY4XFaNEU8tt0LJmkTSrdz+MJdE2w8UZYxBDRQKFi0wq42phXT7wOOl3U4zDIrjgyZQ=
+                      &encrypt_key=123456789
+                      &format=json
+                      &sign_type=RSA2
+                      &timestamp=1534382890014
+                      &version=1.0"
 	    
 	3 ) RSA256 signature
 	
-	Signing key(PrivateKey)
+	Signature key (PrivateKey)
 	
-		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
+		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
 		
 	Base64 encoding after obtaining the signature calculation result
 	
-		hNEVpJ+iaYiZjUK+9JCawllBac7TiUbLwwHMeY91JmotedKGhXtPggMhuumgJ13FrFbLefV2cPkMAY+IN8I9OEN7afaoe/xTWjhsqsuHixOYP0hYIwlCdJ8ARD6wHs6RlZ54I5GOZreqUXJtwQvsfgV2SN5yvUj5gGahYWMEZdSt10HAD1Pk+10AuFzDmLcOQtqaVUDQh2SADX1hm7yVM/AA/45M+8ekqiq/r7dUmktx1QvR2NzOs/yKMY9r94H/DfjsmhPWwCa3xbGHIRAjbq1WPAXE0QJKmRq0f0zC118194FK5X1fJUJ8fOo2U8Jqqqw/kRIiQRHWSlAvAcEWBaNgrcJ7flzcywEjX1Cgrv3CWHmASetFR17ThFWccPK0K6B2j0FV17hhkucI9fZRoTW5dtcaH04ItYBTDhwnIJAjvE8/Xqk5Q0KQ5JBDD9lk9z1DzNagGqHhbKoYp7ud+LV4nDZQMrdlXA6imsQuLqOZ8mmW81Lwt2NFKe/Q9yR08mJBtqLnR6zVJRIy/8pn1sqd8KbrVsWPu642zYOq2HgHnhtq3KrDM7WSLKWyENKJB0tzKLPA3YxBNSrEV3eCYDnLF8OHW/816/+6wRcKoJn+PmaBYoNnjocCfyF82ZdZu+ERywNkycJ1Vcl84YtUJKK8NfYLYDPZ0Ll6DIV3at1r/Ubx0w1nyZ5TA+F87P1Hgd3zb4zIqBhT+3+jV/3XDLrBWWOHe8hsTXbJY/f3lup37RjxjiqoUfzeNeQkVzyaMqhdExriuoRTkjXeQWP1g/qPIHsuoc2uPhN0NTbsD3cUIlvgdXtH+AtEubpaP8NIiGVWKJCVsZIgc24glbW49hclBlFJlyEhrwYEftFDBHCoxmsVPQ2FtPorOj2cBBwajbJidhOFxMePGAyPt4R/Vg8acDPxcKGMCvmvesXGv79AE8zkn9I6UOjrVSXbmvhtvg0uPwRyDiKNf1DmuUqmWLCaL8dFBW37crJmvZWfm/Y=
+		GqVFB0ytwEz2Y3uFbluGxDm/AB+STRc1jLzRUS5iaxnm403wgkAHtPjbMvwOM/nOvWzS1Ae5CqcXXd4b0PFN1+UH+uHhoFQwkxjyJ4TTzQZcKGylYvnEML666Y0bt4+TBc/f6AvtokKpdY26KWZ9sgQpIGAVkE63tI5SGWBUt5NdMX+BII5C2NXKumvO1g9GXr0gMPFgvgitiNvca5PKAC4kV8lp3/n3GujqeTg7q2IKZAvbAhKRcpG0+KQhuZOa3RHzecS0Wxk/RZiGEgRHUJqncr1LjzATBuVUspEWG8NNf+DJ7S0SMLsmQIZS+uf+w6j49AB3VyN+KjK18NRoxQ==
 		
-	Add the above value as the value of the parameter sign to the API request. When you add this parameter to a request, the value must be URI encoded.
-    Ultimately, the API request sent to the server should be:
+	Get request URL
 		
-		https://api.bitms.com/api/v1/order/order?
-		charset=utf-8
-		&encrypt_key=123456789
-		&api_key=8z4N6PF7qPD2VisGCgr5CkNzsWpzZRAevgfdTWLmXIeqVtRmfy1wWY4EcblG2hEF
-		&format=JSON
-		&version=1.0
-		&sign_type=RSA2
-		&timestamp=1533718828
-		&content=GErJ7UkNuYyLLUfrtcUI8acYb+C3VBC0e1Eo8rNtNIq0KskWz2bbh3x2U8K7R06bl6ckrd+unm0Ku/LpcCbdByAyrOhxDJx07WwX8TGZvlbQCWYa3Rhh2Fe+yB8QEG0rOplMvhxocAz8NEcfLFHfHjHULsbJqnPn2tl3u5fL79Co9PRSEg/m9SiWcF2KwQJ3XLNypvQ1wfPN/CFitdSAsZ8HfVXtxGOL6DxEfN+nevsEhRawW6+Jfzs0iDQmJi/llSJzEP8LWZm7h6fBitF+zFrN3s5aLFaXQl7vUxKlNvQZTQyySNvTOhlK5oT4SlU/yXmFBDOlL6GNuNXf7Emv5g==
-		&sign=hNEVpJ+iaYiZjUK+9JCawllBac7TiUbLwwHMeY91JmotedKGhXtPggMhuumgJ13FrFbLefV2cPkMAY+IN8I9OEN7afaoe/xTWjhsqsuHixOYP0hYIwlCdJ8ARD6wHs6RlZ54I5GOZreqUXJtwQvsfgV2SN5yvUj5gGahYWMEZdSt10HAD1Pk+10AuFzDmLcOQtqaVUDQh2SADX1hm7yVM/AA/45M+8ekqiq/r7dUmktx1QvR2NzOs/yKMY9r94H/DfjsmhPWwCa3xbGHIRAjbq1WPAXE0QJKmRq0f0zC118194FK5X1fJUJ8fOo2U8Jqqqw/kRIiQRHWSlAvAcEWBaNgrcJ7flzcywEjX1Cgrv3CWHmASetFR17ThFWccPK0K6B2j0FV17hhkucI9fZRoTW5dtcaH04ItYBTDhwnIJAjvE8/Xqk5Q0KQ5JBDD9lk9z1DzNagGqHhbKoYp7ud+LV4nDZQMrdlXA6imsQuLqOZ8mmW81Lwt2NFKe/Q9yR08mJBtqLnR6zVJRIy/8pn1sqd8KbrVsWPu642zYOq2HgHnhtq3KrDM7WSLKWyENKJB0tzKLPA3YxBNSrEV3eCYDnLF8OHW/816/+6wRcKoJn+PmaBYoNnjocCfyF82ZdZu+ERywNkycJ1Vcl84YtUJKK8NfYLYDPZ0Ll6DIV3at1r/Ubx0w1nyZ5TA+F87P1Hgd3zb4zIqBhT+3+jV/3XDLrBWWOHe8hsTXbJY/f3lup37RjxjiqoUfzeNeQkVzyaMqhdExriuoRTkjXeQWP1g/qPIHsuoc2uPhN0NTbsD3cUIlvgdXtH+AtEubpaP8NIiGVWKJCVsZIgc24glbW49hclBlFJlyEhrwYEftFDBHCoxmsVPQ2FtPorOj2cBBwajbJidhOFxMePGAyPt4R/Vg8acDPxcKGMCvmvesXGv79AE8zkn9I6UOjrVSXbmvhtvg0uPwRyDiKNf1DmuUqmWLCaL8dFBW37crJmvZWfm/Y=
+		https://api.bitms.com/api/v1/order/orders?
+		charset=UTF-8
+        &encrypt_key=123456789
+        &api_key=pFNxpvdQuq9Unv23bhtQVMqI9ybuh3pH9YXf28dRY5MoKP20L74ra3cxgZFrwG13
+        &sign=GqVFB0ytwEz2Y3uFbluGxDm%2FAB%2BSTRc1jLzRUS5iaxnm403wgkAHtPjbMvwOM%2FnOvWzS1Ae5CqcXXd4b0PFN1%2BUH%2BuHhoFQwkxjyJ4TTzQZcKGylYvnEML666Y0bt4%2BTBc%2Ff6AvtokKpdY26KWZ9sgQpIGAVkE63tI5SGWBUt5NdMX%2BBII5C2NXKumvO1g9GXr0gMPFgvgitiNvca5PKAC4kV8lp3%2Fn3GujqeTg7q2IKZAvbAhKRcpG0%2BKQhuZOa3RHzecS0Wxk%2FRZiGEgRHUJqncr1LjzATBuVUspEWG8NNf%2BDJ7S0SMLsmQIZS%2Buf%2Bw6j49AB3VyN%2BKjK18NRoxQ%3D%3D
+        &version=1.0
+        &sign_type=RSA2
+        &timestamp=1534382890014
+        &format=json
 		
+	The order is a POST request, and adding content into the body can send a request to get the returned result.
+	
+	    {
+        	"status": "ok",
+        	"data": "32456743343"
+        }

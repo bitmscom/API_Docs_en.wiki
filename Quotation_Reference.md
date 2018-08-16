@@ -12,11 +12,11 @@ Response:
      "bid":"33.15",			//Buy price
      "change":"0.001"		        //Change
      "high":"34.15",			//The highest price
-     "idxAvg":"6353.00000000"           //Average price of index
+     "idxAvg":"6353.00000000",           //Average price of index
      "last":"33.15",			//Latest transaction price
      "low":"32.05",			//Minimum price
      "name":"BTC",                      //currency name
-     "timestamp":1526578798 		//time stamp
+     "timestamp":1526578798, 		//time stamp
      "volume":"10532696.39199642"	//The latest 24 hour volume
   },
   // more data here

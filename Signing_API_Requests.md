@@ -1,5 +1,3 @@
-# Signing_API_Requests
-
 ## Safety certificate
 
 For the current apikey application and modification, please perform related operations on the API Management page. ApiKey is the API access key, and PrivateKey is the key for the user to sign the request (visible only when applying).

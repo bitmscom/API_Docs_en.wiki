@@ -200,6 +200,8 @@ Request:
 | amount    | true  | string | Withdrawal amount  |   |   |
 | fundPwd    | true  | string | Fund Password  |   |   |
 
+> withdraw amount maximum retention of four decimal places
+
 Response:
 ```
 {

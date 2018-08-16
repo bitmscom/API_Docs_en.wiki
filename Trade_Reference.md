@@ -584,7 +584,7 @@ Request:
 | rows    | false  | Integer | Number of pages per page  | 10  |   |
 | type    | true  | string | Transaction Type: market, limit  |   |  |
 | direct    | true  | string | Transaction direction: buy, sell  |   |  |
-| states    | false  | string | Order status combination, Use ',' to split. (noDeal, partialDeal, allDeal, withDrawed)  |   |   |
+| state    | false  | string | Order status combination, Use ',' to split. (noDeal, partialDeal, allDeal, withDrawed)  |   |   |
 
 Response:
 ```

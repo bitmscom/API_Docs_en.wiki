@@ -56,7 +56,7 @@ For security reasons, API requests other than the Quotes API must be signed. A l
 			"version": "1.0",
 			"sign_type": "RSA2",
 			"timestamp": "1533718828",
-			"content": "GErJ7UkNuYyLLUfrtcUI8acYb+C3VBC0e1Eo8rNtNIq0KskWz2bbh3x2U8K7R06bl6ckrd+unm0Ku/LpcCbdByAyrOhxDJx07WwX8TGZvlbQCWYa3Rhh2Fe+yB8QEG0rOplMvhxocAz8NEcfLFHfHjHULsbJqnPn2tl3u5fL79Co9PRSEg/m9SiWcF2KwQJ3XLNypvQ1wfPN/CFitdSAsZ8HfVXtxGOL6DxEfN+nevsEhRawW6+Jfzs0iDQmJi/llSJzEP8LWZm7h6fBitF+zFrN3s5aLFaXQl7vUxKlNvQZTQyySNvTOhlK5oT4SlU/yXmFBDOlL6GNuNXf7Emv5g=="
+			"content": "czfWA+2oJG4MQIUh4brHDfsGbCFkGQjlDRaO6++BVY4XFaNEU8tt0LJmkTSrdz+MJdE2w8UZYxBDRQKFi0wq42phXT7wOOl3U4zDIrjgyZQ="
 		}
 		
 	2 ) 	Get the waiting for signature string

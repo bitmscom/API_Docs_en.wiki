@@ -11,7 +11,7 @@
 
 ## Request Ticker
 
- ticker.$symbol$ 
+ ticker.$symbol
  
 ```
 //request

@@ -81,7 +81,7 @@ Response:
 {
 	"status": "ok",
 	"data": {
-		"accountName": "test10@qq.com",
+		"accountName": "bitmsTest@bitms.com",
 		"lang": "zh_CN",
 		"accountStatus": "normal"
 	}
@@ -91,7 +91,7 @@ data description
 ```
      accountName : account name
      lang : Language
-     accountStatus : User status (normal, frozen, logout)
+     accountStatus : User status (normal, frozen)
 ```
 ### Fund Request
 #### GET /fund/pureSpotAsset
@@ -361,6 +361,8 @@ Request:
 | direct    | true  | string | Transaction direction: buy, sell  |   |  |
 | amount    | true  | string | Number of orders  |   |  |
 | price    | true  | string | order price  |   |  |
+
+> Currently only the limit type is supported.
 
 Response:
 ```

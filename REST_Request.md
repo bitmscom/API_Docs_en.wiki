@@ -1,7 +1,9 @@
-1. The root url is: https://www.bitms.com
-2. Request parameter: Construct the request parameters according to each API interface.
-3. Submit request: Use POST or GET method to send request to server.
-4. HTTPS is required.
-5. Server respond: Server processes request and returns data to users in JSON format after authentication check.
-6. Each IP address can send maximum of 2 https requests within 1 seconds.
-7. All of the trading pairs in bitms.com are supported.
+# Request description
+
+1. The root url is:  <br/>
+        bitms api :  https://api.bitms.com/api/v1 <br/>
+2. Suggestions in GET and POST request headers: Content-Type:application/x-www-form-urlencoded;charset=UTF-8;
+3. All request parameters are parameterized as described in the API documentation.
+4. Each interface limits the frequency to a maximum of 1 second and 10 times.
+5. All transaction pairs in bitms.com are supported, and new currency roll out remains in sync with the website.
+6. Please use the https request.

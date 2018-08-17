@@ -38,8 +38,7 @@ Response:
 Example: 
 
 ```
-Request:
-	/* GET /api/v1/allTicker */
+/* GET /api/v1/allTicker */
 Response:
 {
 	"btc2usd": {
@@ -98,9 +97,7 @@ data description
 Example: 
 
 ```
-Request:
-	/* GET /api/v1/ticker?symbol=btc2usd*/
-Response:
+/* GET /api/v1/ticker?symbol=btc2usd*/
 {
 	"ask": "33.16",
 	"bid": "33.15",

@@ -93,8 +93,12 @@ For security reasons, API requests other than the Quotes API must be signed. A l
         &sign_type=RSA2
         &timestamp=1534382890014
         &format=json
-		
+        
 	The order is a POST request, and adding content into the body can send a request to get the returned result.
+	
+	    resJson = "{"status":"ok","data":"UQM8Ry7Tj/oI6CL51nzTKvUgg5xFvNf7ewZwjPp+4nY="}"
+	    
+	In the returned result, *data* needs to be decrypted by AES. The key is the same as the key for sending the request. After decrypting the reference field *encrypt_key*, the final result is obtained: 
 	
 	    {
         	"status": "ok",

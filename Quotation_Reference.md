@@ -7,19 +7,19 @@ Request : none
 Response: 
 ```
 {
-  "btc2usd" : {
-     "ask":"33.16",			//Sell price
-     "bid":"33.15",			//Buy price
-     "change":"0.001"		        //Change
-     "high":"34.15",			//The highest price
-     "idxAvg":"6353.00000000",           //Average price of index
-     "last":"33.15",			//Latest transaction price
-     "low":"32.05",			//Minimum price
-     "name":"BTC",                      //currency name
-     "timestamp":1526578798, 		//time stamp
-     "volume":"10532696.39199642"	//The latest 24 hour volume
-  },
-  // more data here
+	"btc2usd": {
+		"ask": "33.16",
+		"bid": "33.15",
+		"change": "0.001",
+		"high": "34.15",
+		"idxAvg": "6353.00000000",
+		"last": "33.15",
+		"low": "32.05",
+		"name": "BTC",
+		"timestamp": 1526578798,
+		"volume": "10532696.39199642"
+	},
+	// more data here
 }
 ```
  data description 
@@ -41,21 +41,21 @@ Example:
 Request:
 	/* GET /api/v1/allTicker */
 Response:
-	{
-           "btc2usd" : {
-                "ask":"33.16",			   
-                "bid":"33.15",			  
-                "change":"0.001"		  
-                "high":"34.15",			   
-                "idxAvg":"6353.00000000",         
-                "last":"33.15",			  
-                "low":"32.05",			  
-                "name":"BTC",                      
-                "timestamp":1526578798 		   
-                "volume":"10532696.39199642"	  
-             },
-              // more data here
-        }
+{
+	"btc2usd": {
+		"ask": "33.16",
+		"bid": "33.15",
+		"change": "0.001",
+		"high": "34.15",
+		"idxAvg": "6353.00000000",
+		"last": "33.15",
+		"low": "32.05",
+		"name": "BTC",
+		"timestamp": 1526578798,
+		"volume": "10532696.39199642"
+	},
+	// more data here
+}
 ```
 
 
@@ -70,18 +70,17 @@ Request:
 Response: 
 
 ```
-  {
-     "ask":"33.16",			//Sell price
-     "bid":"33.15",			//Buy price
-     "change":"0.001"		        //Change
-     "high":"34.15",			//The highest price
-     "idxAvg":"6353.00000000",          //Average price of index
-     "last":"33.15",			//Latest transaction price
-     "low":"32.05",			//Minimum price
-     "timestamp":1526578798 		//time stamp
-     "volume":"10532696.39199642"	//The latest 24 hour volume
-  }
-
+{
+	"ask": "33.16",
+	"bid": "33.15",
+	"change": "0.001",
+	"high": "34.15",
+	"idxAvg": "6353.00000000",
+	"last": "33.15",
+	"low": "32.05",
+	"timestamp": 1526578798,
+	"volume": "10532696.39199642"
+}
 ```
 data description 
 ```
@@ -102,27 +101,18 @@ Example:
 Request:
 	/* GET /api/v1/ticker?symbol=btc2usd*/
 Response:
-	{
-	     "ask":"33.16",
-	     "bid":"33.15",
-	     "change":"0.001"
-	     "high":"34.15",
-             "idxAvg":"6353.00000000",
-	     "last":"33.15",
-	     "low":"32.05",
-	     "timestamp":1526578798 
-	     "volume":"10532696.39199642"
-	}
-```
-
-Erroneous Example:
-
-```
-/* GET /api/v1/ticker?symbol=not-exist */
 {
+	"ask": "33.16",
+	"bid": "33.15",
+	"change": "0.001",
+	"high": "34.15",
+	"idxAvg": "6353.00000000",
+	"last": "33.15",
+	"low": "32.05",
+	"timestamp": 1526578798,
+	"volume": "10532696.39199642"
 }
 ```
-
 
 #### GET /api/v1/depth   Get Depth  
 
@@ -134,41 +124,43 @@ Request:
 
 
 Response :
-
 ```
-  {
-    "bids":  [price , amount ] 
-    "asks":  [price , amount ] 
-  }
+{
+	"asks": [
+		[792, 5],
+		[789.68, 0.018],
+		[788.99, 0.042]
+	],
+	"bids": [
+		[787.1, 0.35],
+		[787, 12.071],
+		[786.5, 0.014],
+		[786.2, 0.38]
+	]
+}
 ```
-
+data description 
+```
+{
+	"bids":  [price , amount ] 
+	"asks":  [price , amount ] 
+}
+```
 Example:
-
 ```
 /* GET /api/v1/depth?symbol=btc2usd*/
 {
-     "asks": [
-	 [792, 5],
-	 [789.68, 0.018],
-	 [788.99, 0.042]
-     ],
-     "bids": [
-	[787.1, 0.35],
-	[787, 12.071],
-	[786.5, 0.014],
-	[786.2, 0.38]
-     ]
-}
-```
-
-Erroneous Example:
-```
-/* GET /api/v1/depth?symbol=btc2usd&type=not-exist */
-{
-     "asks": [
-     ],
-     "bids": [
-     ]
+	"asks": [
+		[792, 5],
+		[789.68, 0.018],
+		[788.99, 0.042]
+	],
+	"bids": [
+		[787.1, 0.35],
+		[787, 12.071],
+		[786.5, 0.014],
+		[786.2, 0.38]
+	]
 }
 ```
 
@@ -184,41 +176,32 @@ Response:
 
 ```
 [
-    {
-        "amount": "733.0000",
-        "direction": "buy",
-        "price": "0.00000202",
-        "timestamp": 1527054357569
-     }
+	{
+		"amount": "733.0000",
+		"direction": "buy",
+		"price": "0.00000202",
+		"timestamp": 1527054357569
+	}
 ]
 ```
 data description 
 ```
-amount:Number of transactions
-direction: Business type
-price:Transaction price
-timestamp: time stamp
+    amount:Number of transactions
+    direction: Business type
+    price:Transaction price
+    timestamp: time stamp
 ```
-
 Example:
-
 ```
 /* GET /api/v1/trades?symbol=btc2usd */
 [
-   {
-       "price": "1420713686",
-       "amount": "1367130137000",
-       "direction": 1773.1,
-       "timestamp": 0.656
-    }
+	{
+		"amount": "733.0000",
+		"direction": "buy",
+		"price": "0.00000202",
+		"timestamp": 1527054357569
+	}
 ]
-```
-
-Erroneous Example:
-```
-/* GET /api/v1/trades?symbol=not-exist */
-{
-}
 ```
 
 #### GET /api/v1/kline  
@@ -233,25 +216,27 @@ Request:
 Response: 
 
 ```
-{
-   "amount":"609.0000",		
-   "close":"0.00000201",	
-   "open":"0.00000201",		
-   "high":"0.00000203",		
-   "low":"0.00000201",		
-   "volume":"0.0012"		
-   "timestamp":"1527060660000",	
-}
+[
+	{
+		"amount": "609.0000",
+		"close": "0.00000201",
+		"open": "0.00000201",
+		"high": "0.00000203",
+		"low": "0.00000201",
+		"volume": "0.0012",
+		"timestamp": "1527060660000"
+	}
+]
 ```
 data description 
 ```
-amount : Volume of transaction
-close : collect
-open : open
-high : high
-low : low
-volume : Turnover
-timestamp : time stamp
+    amount : Volume of transaction
+    close : collect
+    open : open
+    high : high
+    low : low
+    volume : Turnover
+    timestamp : time stamp
 ```
 
 Example: 
@@ -259,26 +244,15 @@ Example:
 ```
 /* GET /api/v1/kline?type=1m&symbol=btc2usd */
 [
-    {
-      "amount":"609.0000",		
-      "close":"0.00000201",	
-      "open":"0.00000201",		
-      "high":"0.00000203",		
-      "low":"0.00000201",		
-      "volume":"0.0012"		
-      "timestamp":"1527060660000",	
-   }
+	{
+		"amount": "609.0000",
+		"close": "0.00000201",
+		"open": "0.00000201",
+		"high": "0.00000203",
+		"low": "0.00000201",
+		"volume": "0.0012",
+		"timestamp": "1527060660000"
+	}
    // more data here
 ]
-```
-
-Erroneous Example:
-```
-/* GET /api/v1/kline?type=not-exist&symbol=btc2usd */
-{
-}
-
-/* GET /api/v1/kline?type=1m&symbol=not-exist */
-{
-}
 ```

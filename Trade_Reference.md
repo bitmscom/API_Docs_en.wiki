@@ -399,7 +399,7 @@ Request:
 
 | param   | required  | data type      | description  | default   | value range   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
-| orderId    | true  | List | Order ID set, no more than 50 order ids in a single order  |   |  |
+| orderIds    | true  | List | Order ID set, no more than 50 order ids in a single order  |   |  |
 
 Response:
 ```

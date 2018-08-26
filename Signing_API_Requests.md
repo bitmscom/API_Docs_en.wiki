@@ -32,11 +32,14 @@ For security reasons, API requests other than the Quotes API must be signed. A l
 
 	2 ) Get the content parameter
 	
-    The business parameters are AES encrypted and the content value is obtained.
+    The business parameters are AES-128 encrypted and the content value is obtained.
     Note: For GET requests, the content parameter is placed on the request header just like the public parameter. For POST requests, the content parameter is placed in the body.
 
 		AES encryption key: encrypt = "123456789";
 		AES encryption type: encryptType = "AES";
+                AES encryption mode is: CBC
+                AES fill mode is: PKCS5Padding
+                The AES initialization vector parameter is: iv = "0102030405060708";
 		Content is encrypted: encryptContent = "czfWA+2oJG4MQIUh4brHDfsGbCFkGQjlDRaO6++BVY4XFaNEU8tt0LJmkTSrdz+MJdE2w8UZYxBDRQKFi0wq42phXT7wOOl3U4zDIrjgyZQ=";
 		Encode the encrypted string: query=czfWA%2B2oJG4MQIUh4brHDfsGbCFkGQjlDRaO6%2B%2BBVY4XFaNEU8tt0LJmkTSrdz%2BMJdE2w8UZYxBDRQKFi0wq42phXT7wOOl3U4zDIrjgyZQ%3D
 		Finally, serialize the string obtained above to get the content parameter : content: {99, 111, 110, 116, 101, 110, 116, 61 more}

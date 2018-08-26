@@ -39,7 +39,7 @@ For security reasons, API requests other than the Quotes API must be signed. A l
 		AES encryption type: encryptType = "AES";
 		AES encryption mode is: CBC
 		AES fill mode is: PKCS5Padding
-                The AES initialization vector parameter is: iv = "0102030405060708";
+		The AES initialization vector parameter is: iv = "0102030405060708";
 		Content is encrypted: encryptContent = "czfWA+2oJG4MQIUh4brHDfsGbCFkGQjlDRaO6++BVY4XFaNEU8tt0LJmkTSrdz+MJdE2w8UZYxBDRQKFi0wq42phXT7wOOl3U4zDIrjgyZQ=";
 		Encode the encrypted string: query=czfWA%2B2oJG4MQIUh4brHDfsGbCFkGQjlDRaO6%2B%2BBVY4XFaNEU8tt0LJmkTSrdz%2BMJdE2w8UZYxBDRQKFi0wq42phXT7wOOl3U4zDIrjgyZQ%3D
 		Finally, serialize the string obtained above to get the content parameter : content: {99, 111, 110, 116, 101, 110, 116, 61 more}

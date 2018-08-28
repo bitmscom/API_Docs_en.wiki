@@ -12,8 +12,8 @@ For security reasons, API requests other than the Quotes API must be signed. A l
 * Encoding format (charset): The encoding format requested, Only supported UTF-8.
 * Content encryption key (encrypt_key): aes key, random value
 * API key (api_key) : User API key
-* Data format (format) : Only supported JSON
-* Version: The version of the interface being called, fixed at: 1.0
+* Data format (format) : Only supported JSON, fixed as: json
+* Version: The version of the interface being called, fixed as: 1.0
 * Signature type (sign_type) : signature type, default RSA256 signature
 * Timestamp (timestamp) : The time of sending request, accurate to milliseconds
 * Business parameter (content): After the business parameter is converted to json, aes is encrypted.

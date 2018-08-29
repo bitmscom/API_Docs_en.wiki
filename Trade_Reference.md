@@ -177,6 +177,7 @@ Response:
 	"data": {
 	    "accountFundAsset":"10.2",
 	    "accountPositionValue":"0.1089",
+	    "direction":"Long",
 	    "explosionPrice":"0.0000",
 	    "profitAndLoss":"-0.0011"
 	}
@@ -186,6 +187,7 @@ data description
 ```
      accountFundAsset : Account assets
      accountPositionValue : Current USD position value
+     direction : Account position direction(Long, Short, None)
      explosionPrice : Estimated price
      profitAndLoss : Week profit and loss
 ```

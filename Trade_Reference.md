@@ -226,7 +226,7 @@ Response:
 ```
 {
 	"status" : "ok",
-	"data": ""
+	"data": "24356797644"
 }
 ```
 data description 

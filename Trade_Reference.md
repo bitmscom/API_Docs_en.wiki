@@ -122,46 +122,6 @@ data description
      frozenAmount : Freeze balance
      availableAmount: Available Balance
 ```
-#### GET /fund/leveragedSpotAsset 
-Request: 
-
-| param   | required  | data type      | description  | default   | value range   |
-| ------------ | ----- | ------ | -----  | ---  |  ----------- |
-| symbol    | false  | string | symbol  |   |  btc2usd...|
-
-Response:
-```
-{
-	"status": "ok",
-	"data": [
-		{
-			"currency": "USD",
-			"amount": 10.2,
-			"frozenAmount": 0,
-			"loanAmount": 0,
-			"markAvailableAmount": 6.8,
-			"realAvailableAmount": 6522.1
-		},
-		{
-			"currency": "BTC",
-			"amount": 4.5,
-			"frozenAmount": 0,
-			"loanAmount": 0,
-			"markAvailableAmount": 14.8465,
-			"realAvailableAmount": 22.4163
-		}
-	]
-}
-```
-data description 
-```
-     currency : Currency
-     amount : Account balance
-     frozenAmount : Freeze balance
-     loanAmount : Loan amount
-     markAvailableAmount : Mark balance
-     realAvailableAmount : Real balance
-```
 
 #### GET /fund/leveragedAccountInfo 
 Request: 
@@ -175,11 +135,20 @@ Response:
 {
 	"status": "ok",
 	"data": {
-	    "accountFundAsset":"10.2",
-	    "accountPositionValue":"0.1089",
-	    "direction":"Long",
-	    "explosionPrice":"0.0000",
-	    "profitAndLoss":"-0.0011"
+		"accountFundAsset": 0E-8,
+		"accountPositionValue": 0E-8,
+		"btcMarkAvailableAmount": 0,
+		"direction": "None",
+		"explosionPrice": 0,
+		"openPositonAvg": 0,
+		"profit": 0,
+		"profitAndLoss": 0.0000,
+		"profitRate": 0,
+		"realTimeLeverage": "0",
+		"startLever": 0,
+		"startMargin": 0,
+		"startPlatPrice": 6393,
+		"usdMarkAvailableAmount": 0
 	}
 }
 ```
@@ -190,6 +159,14 @@ data description
      direction : Account position direction(Long, Short, None)
      explosionPrice : Estimated price
      profitAndLoss : Week profit and loss
+     usdMarkAvailableAmount: Usd mark balance
+     btcMarkAvailableAmount: Btc mark balance
+     openPositonAvg: Opening price
+     startPlatPrice: Settlement base price
+     startMargin: Starting margin
+     startLever: Starting lever
+     realTimeLeverage: Real-time leverage
+     profit: Income ratio
 ```
 
 #### POST /fund/withdraw
@@ -361,7 +338,7 @@ Request:
 | symbol    | true  | string | symbol  |   |  btc2usd...|
 | type    | true  | string | Transaction Type: market, limit  |   |  |
 | direct    | true  | string | Transaction direction: buy, sell  |   |  |
-| amount    | true  | string | Number of orders  |   |  |
+| amount    | true  | string | Number of orders (cont)  |   |  |
 | price    | true  | string | order price  |   |  |
 
 > Currently only the limit type is supported.
@@ -449,7 +426,6 @@ Response:
 		"direct": "buy",
 		"amount": "0.1",
 		"dealAmount": "0.01",
-		"dealBalance": "910",
 		"dealFee": "0.01",
 		"finishedTime": "1534210920767",
 		"cancelTime": "1534210920800",
@@ -468,9 +444,8 @@ data description
         symbol: symbol
         type: market, limit 
         direct: buy, sell
-        amount: order amount
-        dealAmount: deal amount
-        dealBalance: deal price
+        amount: order amount (cont)
+        dealAmount: deal amount (cont)
         dealFee: deal fee
         finishedTime: finished time
         cancelTime: cancel time
@@ -493,7 +468,7 @@ Response:
 			"orderId": "123590473188118528",
 			"symbol": "btc2usd",
 			"dealAmount": "0.01",
-			"dealBalance": "90",
+			"dealPrice": "90",
 			"dealTime": "1534210948533",
 			"source": "api",
 			"type": "buy"
@@ -508,8 +483,8 @@ data description
     dealId: Order transaction record ID
     orderId: Order ID
     symbol: symbol
-    dealAmount: deal amount
-    dealBalance: deal price
+    dealAmount: deal amount (cont)
+    dealPrice: deal price
     dealTime: Transaction time
     source:Order source
     type: market, limit
@@ -541,7 +516,6 @@ Response:
 				"createTime": 1533696309128,
 				"direct": "sell",
 				"dealAmount": 0,
-				"dealBalance": 0,
 				"dealFee": 0,
 				"id": 121431966917595136,
 				"price": 19000,
@@ -567,11 +541,10 @@ Response:
 ```
 data description 
 ```
-	amount: Number of orders
+	amount: Number of orders (cont)
 	createTime: Order creation time
 	direct: buy, sell
-	dealAmount: Number of transactions
-	dealBalance: Total amount of transactions
+	dealAmount: Number of transactions (cont)
 	dealFee: Transaction fee
 	id: Order ID
 	price: Order price
@@ -603,7 +576,6 @@ Response:
 				"createTime": 1533634492074,
 				"direct": "buy",
 				"dealAmount": 0,
-				"dealBalance": 0,
 				"dealFee": 0,
 				"id": 121172662394294272,
 				"price": 10000,
@@ -629,11 +601,10 @@ Response:
 ```
 data description 
 ```
-	amount: Number of orders
+	amount: Number of orders (cont)
 	createTime: Order creation time
 	direct: buy, sell
-	dealAmount: Number of transactions
-	dealBalance: Total amount of transactions
+	dealAmount: Number of transactions (cont)
 	dealFee: Transaction fee
 	id: Order ID
 	price: Order price

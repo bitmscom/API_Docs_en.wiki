@@ -135,8 +135,8 @@ Response:
 {
 	"status": "ok",
 	"data": {
-		"accountFundAsset": 0E-8,
-		"accountPositionValue": 0E-8,
+		"accountFundAsset": 0.00000000,
+		"accountPositionValue": 0.00000000,
 		"btcMarkAvailableAmount": 0,
 		"direction": "None",
 		"explosionPrice": 0,

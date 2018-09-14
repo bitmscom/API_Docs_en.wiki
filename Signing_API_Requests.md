@@ -85,7 +85,7 @@ For security reasons, API requests other than the Quotes API must be signed. A l
 	
 		GqVFB0ytwEz2Y3uFbluGxDm/AB+STRc1jLzRUS5iaxnm403wgkAHtPjbMvwOM/nOvWzS1Ae5CqcXXd4b0PFN1+UH+uHhoFQwkxjyJ4TTzQZcKGylYvnEML666Y0bt4+TBc/f6AvtokKpdY26KWZ9sgQpIGAVkE63tI5SGWBUt5NdMX+BII5C2NXKumvO1g9GXr0gMPFgvgitiNvca5PKAC4kV8lp3/n3GujqeTg7q2IKZAvbAhKRcpG0+KQhuZOa3RHzecS0Wxk/RZiGEgRHUJqncr1LjzATBuVUspEWG8NNf+DJ7S0SMLsmQIZS+uf+w6j49AB3VyN+KjK18NRoxQ==
 		
-	Get request URL
+	Get request URL, Need to URL encode all request parameter values.
 		
 		https://api.bitms.com/api/v1/order/orders?
 		charset=UTF-8

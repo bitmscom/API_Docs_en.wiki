@@ -2,7 +2,7 @@
 
 ### Common Request
 
-#### GET /common/currencys 
+#### GET /api/v1/common/currencys 
 Request: none
 
 Response:
@@ -25,7 +25,7 @@ data description
 ```
      currency list
 ```
-#### GET /common/symbols
+#### GET /api/v1/common/symbols
 Request: none
 
 Response:
@@ -58,7 +58,7 @@ data description
      amountPrecision : Number of digits of precision
      symbolPartition : Trading area
 ```
-#### GET /common/timestamp
+#### GET /api/v1/common/timestamp
 Request: none
 
 Response:
@@ -73,7 +73,7 @@ data description
      data : timestamp
 ```
 ### Account Request
-#### GET /account/info
+#### GET /api/v1/account/info
 Request: none
 
 Response:
@@ -94,7 +94,7 @@ data description
      accountStatus : User status (normal, frozen)
 ```
 ### Fund Request
-#### GET /fund/pureSpotAsset
+#### GET /api/v1/fund/pureSpotAsset
 Request: 
 
 | param   | required  | data type      | description  | default   | value range   |
@@ -123,7 +123,7 @@ data description
      availableAmount: Available Balance
 ```
 
-#### GET /fund/leveragedAccountInfo 
+#### GET /api/v1/fund/leveragedAccountInfo 
 Request: 
 
 | param   | required  | data type      | description  | default   | value range   |
@@ -169,7 +169,7 @@ data description
      profit: Income ratio
 ```
 
-#### POST /fund/withdraw
+#### POST /api/v1/fund/withdraw
 Request: 
 
 | param   | required  | data type      | description  | default   | value range   |
@@ -192,7 +192,7 @@ data description
 ```
      data : Withdrawal ID 
 ```
-#### POST /fund/withdraw_cancel
+#### POST /api/v1/fund/withdraw_cancel
 Request: 
 
 | param   | required  | data type      | description  | default   | value range   |
@@ -210,7 +210,7 @@ data description
 ```
     data : Withdrawal ID
 ```
-#### GET /fund/withdraw_records 
+#### GET /api/v1/fund/withdraw_records 
 Request: 
 
 | param   | required  | data type      | description  | default   | value range   |
@@ -282,7 +282,7 @@ withdraw status:
 | unconfirm    			| 	unconfirmed  		|
 | confirm    			| 	confirmed  		|
 
-#### GET /fund/deposit_records 
+#### GET /api/v1/fund/deposit_records 
 Request: 
 
 | param   | required  | data type      | description  | default   | value range   |
@@ -330,7 +330,7 @@ data description
     txHash : Transaction hash
 ```
 ### Trade Request
-#### POST /order/orders
+#### POST /api/v1/order/orders
 Request: 
 
 | param   | required  | data type      | description  | default   | value range   |
@@ -355,7 +355,7 @@ data description
     data : Order ID
 ```
 
-#### POST /order/order_cancel
+#### POST /api/v1/order/order_cancel
 Request: 
 
 | param   | required  | data type      | description  | default   | value range   |
@@ -373,7 +373,7 @@ data description
 ```
     data : Order ID
 ```
-#### POST /order/order_cancel_batch
+#### POST /api/v1/order/order_cancel_batch
 Request: 
 
 | param   | required  | data type      | description  | default   | value range   |
@@ -404,7 +404,7 @@ data description
     result : Order Status
     errorMsg : Error message returned when order cancellation fails
 ```
-#### GET /order/order_info
+#### GET /api/v1/order/order_info
 Request: 
 
 | param   | required  | data type      | description  | default   | value range   |
@@ -451,7 +451,7 @@ data description
         cancelTime: cancel time
         createTime: create time
 ```
-#### GET /order/deal_info
+#### GET /api/v1/order/deal_info
 Request: 
 
 | param   | required  | data type      | description  | default   | value range   |
@@ -489,7 +489,7 @@ data description
     source:Order source
     type: market, limit
 ```
-#### GET /order/order_current
+#### GET /api/v1/order/order_current
 Request: 
 
 | param   | required  | data type      | description  | default   | value range   |
@@ -553,7 +553,7 @@ data description
 	symbol: symbol
 	type: market, limit
 ```
-#### GET /order/order_history
+#### GET /api/v1/order/order_history
 Request: 
 
 | param   | required  | data type      | description  | default   | value range   |

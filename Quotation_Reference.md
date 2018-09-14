@@ -33,7 +33,7 @@ Response:
      low:Minimum price
      name:currency name
      timestamp:time stamp
-     volume:The latest 24 hour volume
+     volume:The latest 24 hour volume(cont)
 ```
 Example: 
 
@@ -139,8 +139,8 @@ Response :
 data description 
 ```
 {
-	"bids":  [price , amount ] 
-	"asks":  [price , amount ] 
+	"bids":  [price , amount(cont)] 
+	"asks":  [price , amount(cont)] 
 }
 ```
 Example:
@@ -183,7 +183,7 @@ Response:
 ```
 data description 
 ```
-    amount:Number of transactions
+    amount:Number of transactions(cont)
     direction: Business type
     price:Transaction price
     timestamp: time stamp
@@ -227,7 +227,7 @@ Response:
 ```
 data description 
 ```
-    amount : Volume of transaction
+    amount : Volume of transaction(cont)
     close : collect
     open : open
     high : high

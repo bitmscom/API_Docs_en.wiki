@@ -220,7 +220,6 @@ Response:
 		"open": "0.00000201",
 		"high": "0.00000203",
 		"low": "0.00000201",
-		"volume": "0.0012",
 		"timestamp": "1527060660000"
 	}
 ]
@@ -232,7 +231,6 @@ data description
     open : open
     high : high
     low : low
-    volume : Turnover
     timestamp : time stamp
 ```
 
@@ -247,7 +245,6 @@ Example:
 		"open": "0.00000201",
 		"high": "0.00000203",
 		"low": "0.00000201",
-		"volume": "0.0012",
 		"timestamp": "1527060660000"
 	}
    // more data here

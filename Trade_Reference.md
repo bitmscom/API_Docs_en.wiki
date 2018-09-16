@@ -123,7 +123,7 @@ data description
      availableAmount: Available Balance
 ```
 
-#### GET /api/v1/fund/leveragedAccountInfo 
+#### GET /api/v1/fund/futureAccountInfo 
 Request: 
 
 | param   | required  | data type      | description  | default   | value range   |

@@ -28,7 +28,7 @@ For security reasons, API requests other than the Quotes API must be signed. A l
 
 	1 ) Get the json string of the business parameter
 
-		contentJson = "{"symbol":"btc2usd","type":"limit","direct":"sell","amount":0.001,"price":5000}"
+		contentJson = "{"symbol":"btc2usd","type":"limit","direct":"sell","amount":100,"price":5000}"
 
 	2 ) Get the content parameter
 	

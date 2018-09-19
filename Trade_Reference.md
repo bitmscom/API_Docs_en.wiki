@@ -134,39 +134,42 @@ Response:
 ```
 {
 	"status": "ok",
-	"data": {
-		"accountFundAsset": 0.00000000,
-		"accountPositionValue": 0.00000000,
-		"btcMarkAvailableAmount": 0,
-		"direction": "None",
-		"explosionPrice": 0,
-		"openPositonAvg": 0,
-		"profit": 0,
-		"profitAndLoss": 0.0000,
-		"profitRate": 0,
-		"realTimeLeverage": "0",
-		"startLever": 0,
-		"startMargin": 0,
-		"startPlatPrice": 6393,
-		"usdMarkAvailableAmount": 0
-	}
+	"data": [
+		{
+			"symbol":"btc2usd",
+			"equity": 0.00000000,
+			"holding": 0.00000000,
+			"direction": "None",
+			"liquidation": 0,
+			"weeklyProfitAndLoss": 0,
+			"usdMarkBalance": 0,
+			"btcMarkBalance": 0,
+			"avg": 0.0000,
+			"initialMargin": 0,
+			"initialleverage": "0",
+			"rtLeverage": 0,
+			"holdingProfitAndLoss": 0,
+			"plRatio": 6393
+		}
+	]
 }
 ```
 data description 
 ```
-     accountFundAsset : Account assets
-     accountPositionValue : Current USD position value
+     symbol : symbol
+     equity : Account assets
+     holding : Current USD position value
      direction : Account position direction(Long, Short, None)
-     explosionPrice : Estimated price
-     profitAndLoss : Week profit and loss
-     usdMarkAvailableAmount: Usd mark balance
-     btcMarkAvailableAmount: Btc mark balance
-     openPositonAvg: Opening price
-     startPlatPrice: Settlement base price
-     startMargin: Starting margin
-     startLever: Starting lever
-     realTimeLeverage: Real-time leverage
-     profit: Income ratio
+     liquidation : Estimated price
+     weeklyProfitAndLoss : Week profit and loss
+     usdMarkBalance: Usd mark balance
+     btcMarkBalance: Btc mark balance
+     avg: Opening price
+     initialMargin: Initial margin
+     initialleverage: Initial lever
+     rtLeverage: Real-time leverage
+     holdingProfitAndLoss: Holding profit and loss
+     plRatio: Profit ratio
 ```
 
 #### POST /api/v1/fund/withdraw

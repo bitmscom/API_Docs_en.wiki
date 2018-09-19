@@ -561,8 +561,8 @@ Request:
 | symbol    | true  | string | symbol  |   | btc2usd...|
 | page    | false  | Integer | Current page number  | 1   |   |
 | rows    | false  | Integer | Number of pages per page  | 10  |   |
-| type    | true  | string | Transaction Type: market, limit  |   |  |
-| direct    | true  | string | Transaction direction: buy, sell  |   |  |
+| type    | false  | string | Transaction Type: market, limit  |   |  |
+| direct    | false  | string | Transaction direction: buy, sell  |   |  |
 | state    | false  | string | Order status combination, Use ',' to split. (noDeal, partialDeal, allDeal, withDrawed)  |   |   |
 
 Response:

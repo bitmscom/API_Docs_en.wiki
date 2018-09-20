@@ -142,8 +142,8 @@ Response:
 			"direction": "None",
 			"liquidation": 0,
 			"weeklyProfitAndLoss": 0,
-			"usdMarkBalance": 0,
-			"btcMarkBalance": 0,
+			"maxBuyAmount": 0,
+			"maxSellAmount": 0,
 			"avg": 0.0000,
 			"initialMargin": 0,
 			"initialleverage": "0",
@@ -162,8 +162,8 @@ data description
      direction : Account position direction(Long, Short, None)
      liquidation : Estimated price
      weeklyProfitAndLoss : Week profit and loss
-     usdMarkBalance: Usd mark balance
-     btcMarkBalance: Btc mark balance
+     maxBuyAmount: buy max cont
+     maxSellAmount: sell max cont
      avg: Opening price
      initialMargin: Initial margin
      initialleverage: Initial lever
